@@ -20,7 +20,7 @@
 <title>CLUTCH</title>
 <meta name="clutch-story-engine" content="arc-v2-20261224" />
 <meta name="clutch-stats-model" content="sim-v2-20261224" />
-<meta name="clutch-gm-ops" content="gmops-v2-20261224" />
+<meta name="clutch-gm-ops" content="gmops-v2-20261224" /><meta name="clutch-topfix" content="topfix-20261224" />
 <meta name="description" content="CLUTCH — NBA 總經理遊戲：30 支球隊、400+ 球員、像素外貌、廣東話劇情賽季、即時球場與互動決勝體驗。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -153,6 +153,17 @@ html,body{overflow:hidden}
 .clutch-topbar header button{background-color:#141922!important}
 .clutch-topbar header p{color:#aebdd0!important}
 .clutch-topbar nav button:not(.text-white){color:#9fb0c3!important}
+
+/* topfix-20261224: every page/subpage/sheet/modal first row clears iOS top blur band */
+.gm-match-head{padding-top:calc(env(safe-area-inset-top,0px) + 38px)!important}
+.gm-match-nav{top:calc(env(safe-area-inset-top,0px) + 92px)}
+.gm-jumbotron{top:calc(env(safe-area-inset-top,0px) + 132px)}
+.gm-jumbotron:before,.gm-jumbotron:after{top:calc(-132px - env(safe-area-inset-top,0px));height:calc(132px + env(safe-area-inset-top,0px))}
+.gm-drama-chip{top:calc(env(safe-area-inset-top,0px) + 272px)}
+.gm-match-scroll-panel{padding-top:calc(env(safe-area-inset-top,0px) + 146px)}
+.gm-modal-backdrop{padding:calc(env(safe-area-inset-top,0px) + 52px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.gm-modal-card{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 68px)}
+div[class*="rounded-t-3xl"]{max-height:calc(100dvh - env(safe-area-inset-top,0px) - 184px)!important}
 </style>
 </head>
 <body class="bg-[#0B0E14] text-white antialiased selection:bg-white selection:text-[#0B0E14]">
