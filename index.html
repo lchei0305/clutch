@@ -20,7 +20,7 @@
 <title>CLUTCH</title>
 <meta name="clutch-story-engine" content="arc-v2-20261224" />
 <meta name="clutch-stats-model" content="sim-v3-20261225" />
-<meta name="clutch-gm-ops" content="gmops-v3-20261224" /><meta name="clutch-topfix" content="topfix-20261224" />
+<meta name="clutch-gm-ops" content="gmops-v4-20261225" /><meta name="clutch-topfix" content="topfix-20261224" />
 <meta name="description" content="CLUTCH — NBA 總經理遊戲：30 支球隊、400+ 球員、像素外貌、廣東話劇情賽季、即時球場與互動決勝體驗。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3394,7 +3394,7 @@ try{window.__CLUTCH_STORY__={version:STORY_ENGINE_VERSION,ensure:storyEnsure,
    The GM week is a resource problem, not a quiz: 4 action points,
    six places to spend them, real state changes, and neglect that
    festers into the story arcs. Lives in state.gmOps. */
-var GM_OPS_VERSION=`gmops-v3-20261224`;
+var GM_OPS_VERSION=`gmops-v4-20261225`;
 var GM_OPS_KINDS=[
  {id:`training`,label:`訓練監督`,sub:`年輕球員發展 · 疲勞上升`},
  {id:`scout`,label:`球探考察`,sub:`交易目標情報準確度`},
@@ -4548,7 +4548,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
   let [nego,setNego]=v.useState(null);
   let [out2Id,setOut2Id]=v.useState(null);
   let [pickN,setPickN]=v.useState(0);
-  let [absorbOn,setAbsorbOn]=v.useState(false);
+  let [absorbOn,setAbsorbOn]=v.useState(false);   let [thirdOn,setThirdOn]=v.useState(false);
   let [press,setPress]=v.useState(null);
   let [pressCtx,setPressCtx]=v.useState(null);
   let [pickProt,setPickProt]=v.useState(`none`);
@@ -5062,8 +5062,14 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
     let absorbP=partnerRoster.filter(p=>target&&p.id!==target.id&&p.ovr<84&&p.salary>=8&&(p.salary-(p.ovr-68)*1.05)>=2)
       .sort((a,b)=>(b.salary-(b.ovr-68)*1.05)-(a.salary-(a.ovr-68)*1.05))[0]||null;
     let out2=roster.find(p=>p.id===out2Id&&p.id!==outP.id)||null;
-    let inPlayers=target?[target,...(absorbOn&&absorbP?[absorbP]:[])]:[];
-    let outPlayers=[outP,...(out2?[out2]:[])];
+    let opsV=gmOpsView(e),leverage=opsV.tradeLeverage||0;
+    let intel=target?(opsV.scoutIntel||{})[target.id]||35:35;
+    let thirdTeam=Object.values(e.teams).filter(t=>t.id!==e.userTeamId&&(!partner||t.id!==partner.id))
+      .sort((a,b)=>a.roster.reduce((x,id)=>x+(e.players[id]?.salary||0),0)-b.roster.reduce((x,id)=>x+(e.players[id]?.salary||0),0))[0]||null;
+    let thirdSend=thirdTeam?thirdTeam.roster.map(id=>e.players[id]).filter(Boolean).sort((a,b)=>a.ovr-b.ovr)[0]:null;
+    let useThird=thirdOn&&absorbP&&thirdTeam&&thirdSend;
+    let inPlayers=target?[target,...(absorbOn&&absorbP&&!useThird?[absorbP]:[])]:[];
+    let outPlayers=useThird?[outP]:[outP,...(out2?[out2]:[])];
     let inSal=inPlayers.reduce((s,p)=>s+p.salary,0),outSal=outPlayers.reduce((s,p)=>s+p.salary,0);
     let newPayroll=Math.round((payroll-outSal+inSal)*10)/10;
     let legal=target&&inPlayers.length===outPlayers.length&&newPayroll<=198&&(newPayroll<=155||inSal<=outSal*1.25+4);
@@ -5073,7 +5079,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
     let askMul=nego?nego.askMul:(persona?persona.markup:1.15);
     let ask=target?Math.round((tradeVal(target)+(absorbOn&&absorbP?Math.min(0,tradeVal(absorbP))*.4:0))*askMul):0;
     let protVal=pickProt===`top5`?20:pickProt===`lotto`?14:26;
-    let pkgVal=outPlayers.reduce((s,p)=>s+tradeVal(p),0)+pickN*protVal+cashM*3+(absorbOn&&absorbP?Math.max(0,(absorbP.salary-8))*1.6:0);
+    let pkgVal=outPlayers.reduce((s,p)=>s+tradeVal(p),0)+pickN*protVal+cashM*3+(absorbOn&&absorbP?Math.max(0,(absorbP.salary-8))*1.6:0)+(useThird?12:0);
     let ratio=ask>0?pkgVal/ask:0;
     let phase=nego?nego.phase:`idle`;
     let mood=nego?nego.mood:`flat`;
@@ -5082,9 +5088,9 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
     let touchOffer=()=>{setNego(prev=>prev&&prev.phase===`accepted`?{...prev,phase:`talking`,mood:`flat`,log:[...prev.log.slice(-7),{who:`sys`,text:`你調整咗籌碼，對方要重新審視報價。`}]}:prev)};
     let startNego=()=>{
       if(!target||e.currentWeek>7)return;J.playClick();
-      setNego({phase:`talking`,round:0,mood:`flat`,patience:persona.patience,askMul:persona.markup,
+      setNego({phase:`talking`,round:0,mood:`flat`,patience:persona.patience+leverage,askMul:Math.max(.92,persona.markup-leverage*.04-(e.currentWeek>=7?.03:0)),
         timeLeft:90,demand:null,leaked:false,hijack:null,agent:null,result:null,
-        log:[{who:`sys`,text:`你同 ${partner.zhName} 總管「${persona.name}」（${persona.trait}）坐低。佢將 ${target.name} 份文件推到枱中間，冇講嘢，望住你。`}]});
+        log:[{who:`sys`,text:`你同 ${partner.zhName} 總管「${persona.name}」（${persona.trait}）坐低。${leverage?`你呢排做足功課，佢底線鬆咗（籌碼 ${leverage}）。`:``}${e.currentWeek>=7?`截止日就到，佢都急。`:``}佢將 ${target.name} 份文件推到枱中間，望住你。`}]});
     };
     let rivalReply=(n)=>{
       /* returns updated nego after rival evaluates current package */
@@ -5203,18 +5209,29 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
         if(!outIds.every(id=>my.roster.includes(id))||!inIds.every(id=>pt.roster.includes(id)))return prev;
         let myRoster=my.roster.map(id=>{let idx=outIds.indexOf(id);return idx>=0?inIds[idx]:id});
         let ptRoster=pt.roster.map(id=>{let idx=inIds.indexOf(id);return idx>=0?outIds[idx]:id});
+        let tt=useThird?prev.teams[thirdTeam.id]:null;
+        if(useThird&&tt){
+          ptRoster=ptRoster.map(id=>id===absorbP.id?thirdSend.id:id);
+          tt={...tt,roster:tt.roster.map(id=>id===thirdSend.id?absorbP.id:id),
+            chemistry:Math.max(50,(tt.chemistry??75)-1)};
+        }
         let players={...prev.players};
         outIds.forEach(id=>{players[id]={...players[id],teamId:partner.id,
           morale:Math.max(25,(players[id].morale??80)-8)}});
         inIds.forEach(id=>{players[id]={...players[id],teamId:prev.userTeamId,
           morale:Math.min(98,(players[id].morale??80)+6),unhappy:false,tradeRequested:false}});
+        if(useThird&&tt){
+          players[absorbP.id]={...players[absorbP.id],teamId:thirdTeam.id};
+          players[thirdSend.id]={...players[thirdSend.id],teamId:partner.id};
+        }
         let chem=hqClamp(prev.chemistry-2);
         let now=Date.now();
         return{...prev,chemistry:chem,players:players,
           hqPicks:Math.max(0,(prev.hqPicks==null?2:prev.hqPicks)-pickN),hqLastTrade:{inName:target.name,outName:outP.name,week:prev.currentWeek},
           teams:{...prev.teams,
             [my.id]:{...my,roster:myRoster,chemistry:chem,goToPlayerId:outIds.includes(my.goToPlayerId)?target.id:my.goToPlayerId},
-            [pt.id]:{...pt,roster:ptRoster,chemistry:Math.max(50,(pt.chemistry??75)-2),goToPlayerId:inIds.includes(pt.goToPlayerId)?(ptRoster.map(id=>players[id]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr)[0]?.id||pt.goToPlayerId):pt.goToPlayerId}},
+            [pt.id]:{...pt,roster:ptRoster,chemistry:Math.max(50,(pt.chemistry??75)-2),goToPlayerId:inIds.includes(pt.goToPlayerId)?(ptRoster.map(id=>players[id]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr)[0]?.id||pt.goToPlayerId):pt.goToPlayerId},
+            ...(useThird&&tt?{[tt.id]:tt}:{})},
           metricLogs:[{id:`ml_hqtrade_${now}`,metric:`chemistry`,delta:-2,reason:`陣容磨合：送出 ${outPlayers.map(p=>p.name).join(`、`)} 換來 ${inPlayers.map(p=>p.name).join(`、`)}`,week:prev.currentWeek},...(prev.metricLogs||[])].slice(0,24),
           news:[{id:`news_hqtrade_${now}`,week:prev.currentWeek,tag:`重磅交易`,
             headline:`${team.zhName} 送出 ${outPlayers.map(p=>p.name).join(`、`)}${pickN?` 加 ${pickN} 個首輪籤`:``}，換來 ${partner.zhName} 嘅 ${inPlayers.map(p=>p.name).join(`、`)}！談判桌上拉鋸 ${nego.round} 輪終於成交。`,
@@ -5361,6 +5378,15 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
           ]}):null,
           phase===`failed`?q.jsx(`button`,{type:`button`,className:`hq-btn`,style:{width:`100%`},onClick:resetNego,children:`重新開枱`}):null
         ]})
+      ]}),
+      q.jsxs(`div`,{className:`hq-card`,children:[
+        q.jsx(`div`,{className:`hq-title`,children:q.jsx(`span`,{children:`情報 · 籌碼 · 第三隊`})}),
+        q.jsx(`div`,{style:{fontSize:11.5,color:`#CBD5E1`,lineHeight:1.6},children:
+          target?`球探情報準確度 ${intel}% · 談判籌碼 ${leverage}（週計劃分配「交易談判」累積，壓低對方要價）· ${intel>=65?(target.unhappy||target.tradeRequested?`${target.name} 已經唔開心，想走——呢個係你嘅籌碼。`:`${target.name} 喺而家球隊幾開心，唔會平賣。`):`情報未夠，唔知 ${target.name} 想唔想走。分配「球探考察」睇清楚。`}`:`未揀目標`}),
+        q.jsx(`button`,{type:`button`,className:`hq-btn`+(thirdOn?` on`:``),disabled:!absorbP||!thirdTeam,
+          style:{width:`100%`,marginTop:8},
+          onClick:()=>{J.playClick();touchOffer();setThirdOn(!thirdOn);if(!thirdOn)setAbsorbOn(true)},
+          children:thirdTeam&&absorbP?`邀請第三隊 ${thirdTeam.zhName} 入局：佢食 ${absorbP.name} 份約，送 ${thirdSend?thirdSend.name:``} 去對方，你唔使食爛約`:`第三隊入局（要先有可食嘅爛約）`})
       ]}),
       q.jsxs(`div`,{className:`hq-card`,children:[
         q.jsx(`div`,{className:`hq-title`,children:q.jsx(`span`,{children:`籌碼枱 · 撳嚟砌報價`})}),
