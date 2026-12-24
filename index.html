@@ -20,7 +20,7 @@
 <title>CLUTCH</title>
 <meta name="clutch-story-engine" content="arc-v2-20261224" />
 <meta name="clutch-stats-model" content="sim-v3-20261225" />
-<meta name="clutch-gm-ops" content="gmops-v4-20261225" /><meta name="clutch-topfix" content="topfix-20261224" />
+<meta name="clutch-gm-ops" content="gmops-v5-20261225" /><meta name="clutch-topfix" content="topfix-20261224" />
 <meta name="description" content="CLUTCH — NBA 總經理遊戲：30 支球隊、400+ 球員、像素外貌、廣東話劇情賽季、即時球場與互動決勝體驗。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3394,7 +3394,7 @@ try{window.__CLUTCH_STORY__={version:STORY_ENGINE_VERSION,ensure:storyEnsure,
    The GM week is a resource problem, not a quiz: 4 action points,
    six places to spend them, real state changes, and neglect that
    festers into the story arcs. Lives in state.gmOps. */
-var GM_OPS_VERSION=`gmops-v4-20261225`;
+var GM_OPS_VERSION=`gmops-v5-20261225`;
 var GM_OPS_KINDS=[
  {id:`training`,label:`訓練監督`,sub:`年輕球員發展 · 疲勞上升`},
  {id:`scout`,label:`球探考察`,sub:`交易目標情報準確度`},
@@ -3530,6 +3530,23 @@ function gmOpsWeeklyTick(o){
       gmOpsLog(ops,o,`冇約 ${unhappy.name} 傾偈：信任 -5，媒體熱度上升。`);
     }
   }
+  /* captain + mentors + faction friction */
+  let rosterAll=team.roster.map(id=>o.players[id]).filter(Boolean);
+  if(ops.captainId&&o.players[ops.captainId]&&o.players[ops.captainId].teamId===o.userTeamId){
+    o.chemistry=gmOpsClamp(o.chemistry+1,20,100);
+  }
+  Object.entries(ops.mentors||{}).forEach(([yid,vid])=>{
+    let y=o.players[yid],v=o.players[vid];
+    if(y&&v&&y.teamId===o.userTeamId&&v.teamId===o.userTeamId){
+      y.devPoints=(y.devPoints||0)+1;
+      y.morale=gmOpsClamp((y.morale??80)+1,25,98);
+    }
+  });
+  let unhappyN=rosterAll.filter(p=>p.unhappy).length;
+  if(unhappyN>=2&&(!ops.bonds||ops.bonds.mendedWeek!==o.currentWeek-1)){
+    o.chemistry=gmOpsClamp(o.chemistry-2,20,100);
+    gmOpsLog(ops,o,`更衣室有 ${unhappyN} 人不滿，派系摩擦令默契 -2。去更衣室處理。`);
+  }
   if(!alloc.media&&team.losses>team.wins&&ops.mediaShieldWeek!==o.currentWeek-1){
     o.fanHype=gmOpsClamp(o.fanHype-2,20,100);
     gmOpsLog(ops,o,`冇處理媒體：戰績唔好又冇人交代，球迷熱度 -2。`);
@@ -3545,6 +3562,36 @@ function gmOpsWeeklyTick(o){
 }
 function gmOpsPrepBuff(e,week){
   return !!(e&&e.gmOps&&e.gmOps.prepBuffWeek===week);
+}
+function gmOpsSetCaptain(prev,pid){
+  if(!prev)return prev;let n={...prev};let o={...gmOpsEnsure(n)};
+  o.captainId=pid;o.log=[...(o.log||[])];
+  let p=n.players[pid];
+  n.chemistry=gmOpsClamp(n.chemistry+1,20,100);
+  gmOpsLog(o,n,`任命 ${p?p.name:``} 做隊長：更衣室有領袖，默契 +1。`);
+  n.gmOps=o;return n;
+}
+function gmOpsSetMentor(prev,youngId){
+  if(!prev)return prev;let n={...prev};let o={...gmOpsEnsure(n)};
+  o.mentors={...(o.mentors||{})};o.log=[...(o.log||[])];
+  let team=n.teams[n.userTeamId];
+  let roster=team.roster.map(id=>n.players[id]).filter(Boolean);
+  let young=n.players[youngId];
+  let vet=roster.filter(p=>p.age>=29&&p.id!==youngId).sort((a,b)=>b.ovr-a.ovr)[0];
+  if(!young||!vet)return prev;
+  o.mentors[youngId]=vet.id;
+  gmOpsLog(o,n,`導師配對：${vet.name} 帶 ${young.name}，後生仔每週發展加快。`);
+  n.gmOps=o;return n;
+}
+function gmOpsMendFaction(prev){
+  if(!prev)return prev;let n={...prev};let o={...gmOpsEnsure(n)};
+  if(o.apLeft<=0)return prev;
+  o.apLeft-=1;o.bonds={...(o.bonds||{})};o.log=[...(o.log||[])];
+  o.bonds.mendedWeek=n.currentWeek;
+  n.chemistry=gmOpsClamp(n.chemistry+2,20,100);
+  n.morale=gmOpsClamp(n.morale+1,20,100);
+  gmOpsLog(o,n,`處理派系：開會講清角色分工，默契 +2、士氣 +1（用 1 行動點）。`);
+  n.gmOps=o;return n;
 }
 try{window.__CLUTCH_GMOPS__={version:GM_OPS_VERSION,ensure:gmOpsEnsure,
   view:gmOpsView,allocate:gmOpsAllocate,weeklyTick:gmOpsWeeklyTick,
@@ -4946,7 +4993,41 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
       if(i%4===3)return`towel`;
       return`sit`;
     };
+    let opsR=gmOpsView(e);
+    let pairs=[];
+    byOvr.slice(0,8).forEach((a,i)=>byOvr.slice(i+1,8).forEach(b=>{
+      pairs.push({a:a,b:b,rel:hqRel(a,b,e)});}));
+    pairs.sort((x,y)=>y.rel-x.rel);
+    let bestPairs=pairs.slice(0,3),worstPairs=pairs.slice(-2).reverse();
+    let youngOnes=roster.filter(p=>p.age<=23).sort((a,b)=>b.ovr-a.ovr).slice(0,4);
+    let relCard=q.jsxs(`div`,{className:`hq-card`,children:[
+      q.jsx(`div`,{className:`hq-title`,children:q.jsx(`span`,{children:`關係圖 · 隊長 · 導師`})}),
+      q.jsx(`div`,{style:{fontSize:11.5,color:`#CBD5E1`,lineHeight:1.7},children:[
+        q.jsx(`div`,{children:`🤝 老友：${bestPairs.map(x=>`${En(x.a.name)}–${En(x.b.name)} ${x.rel}`).join(` · `)}`}),
+        q.jsx(`div`,{children:`⚡ 唔妥：${worstPairs.map(x=>`${En(x.a.name)}–${En(x.b.name)} ${x.rel}`).join(` · `)}`}),
+        q.jsx(`div`,{children:`交易走邊個，佢老友士氣會跌；派系唔處理，默契每週跌。`})
+      ]}),
+      q.jsx(`div`,{style:{fontSize:10.5,color:`#94A3B8`,fontWeight:800,margin:`10px 0 5px`},
+        children:`任命隊長（每週默契 +1）${opsR.captainId&&e.players[opsR.captainId]?` · 現任 ${e.players[opsR.captainId].name}`:``}`}),
+      q.jsx(`div`,{style:{display:`grid`,gridTemplateColumns:`repeat(4,1fr)`,gap:6},children:
+        byOvr.slice(0,4).map(p=>q.jsx(`button`,{type:`button`,
+          className:`hq-btn`+(opsR.captainId===p.id?` on`:``),style:{padding:`7px 2px`},
+          onClick:()=>{J.playClick();upd(prev=>gmOpsSetCaptain(prev,p.id))},
+          children:`${opsR.captainId===p.id?`👑 `:``}${En(p.name)}`},p.id))}),
+      q.jsx(`div`,{style:{fontSize:10.5,color:`#94A3B8`,fontWeight:800,margin:`10px 0 5px`},
+        children:`導師配對（老將帶新秀，每週發展 +1）`}),
+      q.jsx(`div`,{style:{display:`grid`,gridTemplateColumns:`repeat(4,1fr)`,gap:6},children:
+        youngOnes.map(p=>q.jsx(`button`,{type:`button`,
+          className:`hq-btn`+((opsR.mentors||{})[p.id]?` on`:``),style:{padding:`7px 2px`},
+          onClick:()=>{J.playClick();upd(prev=>gmOpsSetMentor(prev,p.id))},
+          children:(opsR.mentors||{})[p.id]?`${En(p.name)} ✓`:`帶 ${En(p.name)}`},p.id))}),
+      q.jsx(`button`,{type:`button`,className:`hq-btn`,disabled:opsR.apLeft<=0,
+        style:{width:`100%`,marginTop:10,opacity:opsR.apLeft<=0?.45:1},
+        onClick:()=>{J.playClick();upd(prev=>gmOpsMendFaction(prev))},
+        children:`處理派系（用 1 行動點 · 剩 ${opsR.apLeft}）默契 +2`})
+    ]});
     return q.jsxs(`div`,{children:[
+      relCard,
       q.jsxs(`div`,{className:`hq-card`,style:{padding:0,overflow:`hidden`},children:[
         q.jsxs(`div`,{style:{display:`flex`,justifyContent:`space-between`,alignItems:`center`,padding:`10px 12px 4px`},children:[
           q.jsx(`span`,{style:{fontSize:11,letterSpacing:`.14em`,color:`#94A3B8`,fontWeight:800},children:`更衣室 · 撳邊個就走埋去傾`}),
@@ -5218,6 +5299,12 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
         let players={...prev.players};
         outIds.forEach(id=>{players[id]={...players[id],teamId:partner.id,
           morale:Math.max(25,(players[id].morale??80)-8)}});
+        my.roster.forEach(id=>{
+          if(outIds.includes(id))return;
+          let friend=outIds.some(oid=>hqRel(players[id],prev.players[oid],prev)>=75);
+          if(friend)players[id]={...players[id],
+            morale:Math.max(25,(players[id].morale??80)-6)};
+        });
         inIds.forEach(id=>{players[id]={...players[id],teamId:prev.userTeamId,
           morale:Math.min(98,(players[id].morale??80)+6),unhappy:false,tradeRequested:false}});
         if(useThird&&tt){
