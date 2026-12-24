@@ -142,8 +142,10 @@
 @media (prefers-reduced-motion:reduce){
 .gm-live-line,.gm-run-pulse,.gm-ball-make,.gm-ball-miss{animation:none!important}
 .px-world,.px-ball,.px-ball-a,.px-ball-b,.px-net,.px-gm,.px-arms-down,.px-arms-mid,.px-arms-up,.px-shadow,.clutch-stage,.clutch-title-in,.clutch-progress-in{animation:none!important}}
-.clutch-topbar{background:linear-gradient(180deg,rgba(4,7,12,.97) 0%,rgba(4,7,12,.94) 74%,rgba(4,7,12,.88) 100%);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);border-bottom:1px solid rgba(255,255,255,.07);box-shadow:0 14px 34px rgba(0,0,0,.42)}
-.clutch-topbar header h1,.clutch-topbar nav button.text-white{text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.clutch-topbar{background:#05080d;border-bottom:1px solid rgba(255,255,255,.07);box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.clutch-topbar,.clutch-topbar *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+.clutch-topbar header{transform:translateZ(0)}
+.clutch-topbar header button{background-color:#141922!important}
 .clutch-topbar header p{color:#aebdd0!important}
 .clutch-topbar nav button:not(.text-white){color:#9fb0c3!important}
 </style>
