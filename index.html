@@ -20,7 +20,7 @@
 <title>CLUTCH</title>
 <meta name="clutch-story-engine" content="arc-v2-20261224" />
 <meta name="clutch-stats-model" content="sim-v3-20261225" />
-<meta name="clutch-gm-ops" content="gmops-v6-20261225" /><meta name="clutch-topfix" content="topfix-20261224" />
+<meta name="clutch-gm-ops" content="gmops-v6-20261225" /><meta name="clutch-topfix" content="topfix-20261224" /><meta name="clutch-dialogue" content="dlg-v2-20261225" />
 <meta name="description" content="CLUTCH — NBA 總經理遊戲：30 支球隊、400+ 球員、像素外貌、廣東話劇情賽季、即時球場與互動決勝體驗。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -164,6 +164,27 @@ html,body{overflow:hidden}
 .gm-modal-backdrop{padding:calc(env(safe-area-inset-top,0px) + 52px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
 .gm-modal-card{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 68px)}
 div[class*="rounded-t-3xl"]{max-height:calc(100dvh - env(safe-area-inset-top,0px) - 184px)!important}
+
+/* dlg-v2 typography: one hierarchy, tidy wrapping everywhere */
+body{font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.55;letter-spacing:.01em;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,li,button,div,span{line-break:strict;overflow-wrap:break-word;word-break:normal}
+p{margin:0;line-height:1.65;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance;line-height:1.25}
+button{line-height:1.45;text-wrap:pretty}
+button>div{line-height:1.5}
+[class*="leading-relaxed"]{line-height:1.75!important}
+div[class*="rounded-2xl"][class*="leading-relaxed"]{font-size:14px!important;padding:12px 14px!important}
+button[class*="w-full"][class*="text-left"]{font-size:14px;min-height:48px}
+button[class*="w-full"][class*="text-left"]>div:first-child{font-size:13.5px;line-height:1.55}
+.hq-card p,.hq-card div{line-height:1.6}
+.hq-title{line-height:1.3;text-wrap:balance}
+.font-display{letter-spacing:.01em}
+.truncate{overflow-wrap:normal}
+img,svg{flex-shrink:0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:4px 6px;white-space:nowrap;line-height:1.4}
+header .truncate{min-width:0}
 </style>
 </head>
 <body class="bg-[#0B0E14] text-white antialiased selection:bg-white selection:text-[#0B0E14]">
@@ -961,7 +982,7 @@ function _e(e,t,n,r,i,a=!1,o){if(!a){let n=e.schedule.find(e=>e.id===t);if(n&&n.
 ,{cat:`gleague_callup`,w:e=>e.week>=5?4:1,build:e=>at(e,`gleague_callup`,`第 ${e.week} 週 · 發展聯盟`,`下放，係培養定放棄`,e.young.zhName,nt(e.young),e.young.id,`教練組建議將 ${e.young.zhName} 下放發展聯盟打幾場，搵狀態同上場時間。${e.young.zhName} 聽到風聲，嚟搵你：${tt(e,e.young,`我理解要打比賽。但我怕這一去就回不來，媒體也會寫我水貨。`)}`,[W(`development`,`「係培養唔係放棄，回來時間我保證」`,`士氣 +5 · 默契 +4`,{morale:5,chemistry:4},`佢去打三十五分鐘一場，持球練到飛起。兩週後返嚟，眼神都唔同咗。`),W(`stay_learn`,`「留喺隊裡，跟老將練更有用」`,`默契 +5 · 士氣 +3`,{chemistry:5,morale:3},`每日同 ${e.star.zhName} 對位，就係最好嘅發展聯盟。佢留低咗，練得更狠。`),W(`earn_back`,`「下放係考驗，打回來先算本事」`,`老闆信任 +3 · 士氣 -2`,{ownerTrust:3,morale:-2},`冇保證，冇退路。佢去嗰邊統治比賽，教練自然召佢返嚟。`)])}
 ,{cat:`free_agency_eve`,w:e=>e.week>=11&&e.contractYear?8:0,build:e=>{let t=e.contractYear;return at(e,`free_agency_eve`,`第 ${e.week} 週 · 自由市場前夕`,`最後嘅坦白`,t.zhName,nt(t),t.id,`夏天 ${t.zhName} 就係自由球員，已經有球隊透過經理人放話。${tt(e,t,`我唔想演肥皂劇。球隊嘅底線係咩，提前話我知，免得夏天大家難堪。`)} 更衣室其他人，都喺度睇你點處理呢件事。`,[W(`priority`,`「你係第一優先，開市第一日就報價」`,`士氣 +7 · 球迷熱度 +4`,{morale:7,fanHype:4,chemistry:3},`佢讓經理人推掉其他會面。呢種信任，係用態度換返嚟嘅。`),W(`market_test`,`「去市場睇身價，我哋有權匹配」`,`老闆信任 +4 · 士氣 -2`,{ownerTrust:4,morale:-2},`生意就係生意。佢點頭離開，夏天見真章。`),W(`sign_trade`,`「留不住的話，我幫你找好下家」`,`誠實 · 默契 +4`,{chemistry:4,morale:3,ownerTrust:1},`雙贏嘅路你幫佢鋪。就算分開，都唔撕破臉——呢行，留一線好重要。`)])}}
 ,{cat:`offseason_plan`,w:e=>e.week>=12?6:1,build:e=>at(e,`offseason_plan`,`第 ${e.week} 週 · 休賽季規劃`,`夏天，點樣變強`,e.young.zhName,nt(e.young),e.young.id,`賽季未打完，${e.young.zhName} 已經想定休賽季計劃：增肌、練三分、定係打夏季聯賽？訓練師話只能揀一個重點。${tt(e,e.young,`你覺得我最缺咩？我唔想浪費一個夏天。`)}`,[W(`shooting`,`「三分。投射上來，上場時間翻倍」`,`老闆信任 +3 · 士氣 +4`,{ownerTrust:3,morale:4},`每日五百顆，訓練師陪練。夏天嘅汗水，秋天會俾答案。`),W(`strength`,`「增肌。先把身體練到能扛對抗」`,`士氣 +4 · 默契 +2`,{morale:4,chemistry:2},`技術佢有，身體跟唔上。增重五公斤，唔好受傷——呢個係夏天嘅功課。`),W(`summer_league`,`「去夏季聯賽當核心，練持球決策」`,`球迷熱度 +4 · 士氣 +5`,{fanHype:4,morale:5,benchHotBoost:!0},`嗰邊俾佢無限球權。返嚟嗰陣，佢就係第二陣容嘅發動機。`)])}
-],st={1:`季後賽首輪 · 序幕`,2:`分區準決賽 · 心理戰`,3:`分區決賽 · 宿命對決`,4:`NBA 總決賽 · 傳奇之戰`};function ct(e){let t=it(e);if(!t)return null;if(e.phase===`PLAYOFFS`){let n=`playoff_r${e.playoffRound}_y${e.seasonYear}`;if(e.completedStoryIds.includes(n)||e.completedStoryIds.includes(`playoff_r${e.playoffRound}`))return null;let r=(e.playoffSeries||[]).find(n=>n.round===e.playoffRound&&(n.highSeedId===t.team.id||n.lowSeedId===t.team.id)),i=r?r.highSeedId===t.team.id?r.lowSeedId:r.highSeedId:void 0,a=i?e.teams[i]:t.rival,o=a?rt(a,e.players)[0]:void 0,s=e.playoffRound===4;return{id:n,chapter:st[e.playoffRound]||`季後賽`,title:s?`更衣室入面，冇人講嘢`:`對 ${a?a.zhName:`對手`} 之前嘅最後五分鐘`,speaker:t.star.zhName,speakerRole:nt(t.star),speakerPlayerId:t.star.id,narrative:`${s?`總決賽。`:`季後賽。`}全場球迷已經起立，${a?`${a.zhName} ${o?`同 ${o.zhName}`:``} 喺對面熱身`:`對手喺對面熱身`}。${t.star.zhName} 把全員召集到戰術板前，轉頭看著身為總管的你：${tt(t,t.star,`例行賽已經翻篇。呢一輪，你希望我哋用咩態度踏上球場？`)} ${t.vet.zhName} 企喺最後，${t.young.zhName} 手心出汗。呢啲時刻，成季嘅故事就係為咗呢一刻。`,choices:[W(`clutch_star`,`「關鍵球交俾 ${t.star.zhName}，打爆對手防線！」`,`王牌火熱 · 士氣 +6 · 球迷熱度 +6 · 默契 -2`,{starHotBoost:!0,morale:6,fanHype:6,chemistry:-2},`${t.star.zhName} 眼入面燃起戰意。主場歡聲雷動，呢一輪，佢打算一個人孭起。`),W(`team_ball`,`「相信傳導同防守，六個人一齊贏下系列賽。」`,`默契 +8 · 士氣 +4 · 老闆信任 +4`,{chemistry:8,morale:4,ownerTrust:4},`全員擊掌響徹更衣室。輪轉防守同分享球，達到成季巔峰。`),W(`human`,`望住 ${t.young.zhName}：「驚係正常嘅。我哋每個人第一次都驚。企喺我哋身邊就得。」`,`人情味 · 默契 +6 · 後備火熱`,{chemistry:6,morale:5,benchHotBoost:!0},`${t.young.zhName} 深呼吸，點頭。${t.vet.zhName} 拍佢膊頭：「聽到未？一齊上。」`)]}}if(e.phase!==`REGULAR_SEASON`)return null;let n=e.completedStoryIds.map(e=>{let t=e.match(/^s_(.+)_y\d+_w\d+$/);return t?t[1]:e}),r=n.slice(-3);if(t.week===1&&t.wins+t.losses===0&&n.length===0){let e=ot.find(e=>e.cat===`mediaday`),n=e?e.build(t):null;if(n)return n}if(t.week<=2&&n.includes(`mediaday`)&&!n.includes(`opening`)){let e=ot.find(e=>e.cat===`opening`),n=e?e.build(t):null;if(n)return n}let recent5=n.slice(-5);let i=ot.map(e=>{let w=e.w(t);if(w<=0)return{t:e,w:0};let cnt=n.filter(x=>x===e.cat).length;if(recent5.includes(e.cat))w*=.04;else if(cnt>0)w/=1+cnt*1.6;return{t:e,w:w}}).filter(e=>e.w>0);i=i.filter(e=>!n.includes(e.t.cat));if(!i.length)return null;let finish=(entry,story)=>{if(!story)return null;let cnt=n.filter(x=>x===entry.cat).length;if(cnt>0&&entry.cat!==`mediaday`&&entry.cat!==`opening`){let hist=(e.storyHistory||[])[0];story={...story,narrative:story.narrative+` （呢個話題唔係第一次出現——上次「${hist?hist.title:`嗰次抉擇`}」之後，更衣室仲記得你點處理。今次，佢哋想睇你會唔會講得出做得到。）`}}return story};let o=i.reduce((e,t)=>e+t.w,0),s=t.rnd()*o;for(let e of i)if((s-=e.w)<=0){let story=finish(e.t,e.t.build(t));if(story)return story}for(let e of i){let story=finish(e.t,e.t.build(t));if(story)return story}return null}
+],st={1:`季後賽首輪 · 序幕`,2:`分區準決賽 · 心理戰`,3:`分區決賽 · 宿命對決`,4:`NBA 總決賽 · 傳奇之戰`};function ct(e){let t=it(e);if(!t)return null;if(e.phase===`PLAYOFFS`){let n=`playoff_r${e.playoffRound}_y${e.seasonYear}`;if(e.completedStoryIds.includes(n)||e.completedStoryIds.includes(`playoff_r${e.playoffRound}`))return null;let r=(e.playoffSeries||[]).find(n=>n.round===e.playoffRound&&(n.highSeedId===t.team.id||n.lowSeedId===t.team.id)),i=r?r.highSeedId===t.team.id?r.lowSeedId:r.highSeedId:void 0,a=i?e.teams[i]:t.rival,o=a?rt(a,e.players)[0]:void 0,s=e.playoffRound===4;return{id:n,chapter:st[e.playoffRound]||`季後賽`,title:s?`更衣室入面，冇人講嘢`:`對 ${a?a.zhName:`對手`} 之前嘅最後五分鐘`,speaker:t.star.zhName,speakerRole:nt(t.star),speakerPlayerId:t.star.id,narrative:`${s?`總決賽。`:`季後賽。`}全場球迷已經起立，${a?`${a.zhName} ${o?`同 ${o.zhName}`:``} 喺對面熱身`:`對手喺對面熱身`}。${t.star.zhName} 把全員召集到戰術板前，轉頭看著身為總管的你：${tt(t,t.star,`例行賽已經翻篇。呢一輪，你希望我哋用咩態度踏上球場？`)} ${t.vet.zhName} 企喺最後，${t.young.zhName} 手心出汗。呢啲時刻，成季嘅故事就係為咗呢一刻。`,choices:[W(`clutch_star`,`「關鍵球交俾 ${t.star.zhName}，打爆對手防線！」`,`王牌火熱 · 士氣 +6 · 球迷熱度 +6 · 默契 -2`,{starHotBoost:!0,morale:6,fanHype:6,chemistry:-2},`${t.star.zhName} 眼入面燃起戰意。主場歡聲雷動，呢一輪，佢打算一個人孭起。`),W(`team_ball`,`「相信傳導同防守，六個人一齊贏下系列賽。」`,`默契 +8 · 士氣 +4 · 老闆信任 +4`,{chemistry:8,morale:4,ownerTrust:4},`全員擊掌響徹更衣室。輪轉防守同分享球，達到成季巔峰。`),W(`human`,`望住 ${t.young.zhName}：「驚係正常嘅。我哋每個人第一次都驚。企喺我哋身邊就得。」`,`人情味 · 默契 +6 · 後備火熱`,{chemistry:6,morale:5,benchHotBoost:!0},`${t.young.zhName} 深呼吸，點頭。${t.vet.zhName} 拍佢膊頭：「聽到未？一齊上。」`)]}}if(e.phase!==`REGULAR_SEASON`)return null;let n=e.completedStoryIds.map(e=>{let t=e.match(/^s_(.+)_y\d+_w\d+$/);return t?t[1]:e}),r=n.slice(-3);if(t.week===1&&t.wins+t.losses===0&&n.length===0){let e=ot.find(e=>e.cat===`mediaday`),n=e?e.build(t):null;if(n)return n}if(t.week<=2&&n.includes(`mediaday`)&&!n.includes(`opening`)){let e=ot.find(e=>e.cat===`opening`),n=e?e.build(t):null;if(n)return n}let recent5=n.slice(-5);let i=ot.map(sc=>{let w=sc.w(t);if(w<=0||!hqSceneEligible(t.state,t,sc.cat))return{t:sc,w:0};let cnt=n.filter(x=>x===sc.cat).length;if(recent5.includes(sc.cat))w*=.04;else if(cnt>0)w/=1+cnt*1.6;return{t:sc,w:w}}).filter(e=>e.w>0);i=i.filter(e=>!n.includes(e.t.cat));if(!i.length)return null;let finish=(entry,story)=>{if(!story)return null;let cnt=n.filter(x=>x===entry.cat).length;if(cnt>0&&entry.cat!==`mediaday`&&entry.cat!==`opening`){let hist=(e.storyHistory||[])[0];story={...story,narrative:story.narrative+` （呢個話題唔係第一次出現——上次「${hist?hist.title:`嗰次抉擇`}」之後，更衣室仲記得你點處理。今次，佢哋想睇你會唔會講得出做得到。）`}}return story};let o=i.reduce((e,t)=>e+t.w,0),s=t.rnd()*o;for(let e of i)if((s-=e.w)<=0){let story=finish(e.t,e.t.build(t));if(story)return story}for(let e of i){let story=finish(e.t,e.t.build(t));if(story)return story}return null}
 function ngCat(e){let t=(e.id||``).match(/^s_(.+)_y\d+_w\d+$/);return t?t[1]:e.id||``}
 function ngDemand(e,t){let n={contract:`續約保證同角色確定性，唔想再聽「季後先講」`,load:`拒絕被強制輪休，要自己決定打唔打`,locker:`關鍵時刻出手權同角色定位要講清楚`,media:`要球隊公開企喺佢嗰邊，唔好叫佢道歉收聲`,slump:`要穩定上場時間同出手信心，唔好一打得差就雪藏`,injury:`養傷期間位置保證，唔好俾人頂替咗就冇得返嚟`,rookie:`要俾後生仔時間同保護，唔好一場就定生死`,family:`家人時間同客場安排要有人情味`,travel:`後備時間要穩定，唔好靠熬夜爭機會`,breakout:`獎項同曝光要同球隊目標平衡，唔好俾人定義`,awards:`獎項造勢同團隊優先之間要講清楚`,rivalry:`宿敵戰點回應，唔想俾人睇低`,streak_lose:`連敗入面邊個企出嚟孭，唔好推球員出去擋`,streak_win:`連勝之後目標要唔要再推高`,playoff_push:`季尾輪換同邊個打關鍵時刻`,mediaday:`Media Day 講真心話定跟官方口徑，合約同目標點答記者`,shoes:`場外活動同休息之間嘅平衡`,community:`善意唔好變成宣傳生意`,allstar:`全明星造勢同團隊優先點平衡，唔好俾人覺得球隊唔撐佢`,agent_pressure:`續約時間表要明確，唔好俾經理人牽住走`,buyout_vet:`買斷市場補強定保住年輕人位置，要講清楚`,captain_vote:`隊長名分同更衣室話語權，唔好群龍無首`,film_session:`球員嘅戰術想法要被聽見，唔好只係執行者`,hometown_return:`家鄉比賽嘅安排同情緒，球隊要有人情味`,charity_night:`慈善活動同休息之間嘅平衡，唔好透支球員`,option_year:`球員選項同補強方向，要俾到確定性`,leak:`更衣室信任要保住，唔好互相猜疑`,faction:`派系問題要拆，唔好等佢自己長大`,revenge:`復仇戰點打，情緒同贏波點平衡`,gleague_callup:`下放係培養定放棄，要俾後生仔信心`,free_agency_eve:`自由市場前嘅底線同尊重，唔好演肥皂劇`,offseason_plan:`休賽季訓練方向，要俾年輕人明確計劃`};return n[e]||`${t.zhName} 想要一個明確答覆，唔係場面說話`}
 function ngInit(e,t,n){let r=Ee(n).label,i=n.ovr>=92?78:n.ovr>=88?68:n.ovr>=84?58:n.ovr>=80?48:38;typeof n.contractYears==`number`&&n.contractYears<=1&&(i+=12),n.salary>=35&&(i+=8),n.hotStreak>0&&(i+=6),n.age>=30&&(i+=5);let a=Math.round(Math.max(15,Math.min(92,e.chemistry*.38+e.morale*.3+(n.morale??80)*.32))),o={沉默領袖:55,火爆好勝:35,更衣室開心果:70,職業楷模:65,心思細膩:45,老大哥:60,獨行俠:40,家庭至上:55}[r]||55;return{round:1,personality:r,leverage:Math.min(95,i),trust:a,patience:Math.max(12,Math.round(o-i/5)),media:Math.min(95,Math.round(e.fanHype*.55+(e.teams[e.userTeamId].streak<=-2?18:0)+([`media`,`contract`,`mediaday`,`awards`].includes(ngCat(t))?16:6))),demand:ngDemand(ngCat(t),n),log:[],stance:`未表態`}}
@@ -1171,7 +1192,7 @@ function gmShotProb(kind,shooter,defender,ctx){
   if(ctx.diffAdj)p+=ctx.diffAdj;
   if(ctx.tacticAdj)p+=ctx.tacticAdj;
   if(ctx.form)p+=gmFormAdj(kind,ctx.form);
-  let lo=kind===`three`?.14:.2,hi=kind===`three`?.56:kind===`dunk`?.88:.84;
+  let lo=kind===`three`?.14:.2,hi=ctx.manual?(kind===`three`?.74:.9):kind===`three`?.56:kind===`dunk`?.88:.84;
   return Math.max(lo,Math.min(hi,p));
 }
 function gmMissKind(kind,quality,defender){
@@ -2872,7 +2893,7 @@ function dmMsg(c,cat,p,subject,body,options,sender){
     senderName:sender?sender.name:p.zhName,
     senderRole:sender?sender.role:`${p.pos} · #${p.number} · OVR ${p.ovr} · ${v.label}`,
     senderPlayerId:p.id,senderTeamId:c.team.id,subject:subject,
-    body:(sender?``:v.open)+body+(sender?``:` `+v.close),
+    body:body,
     timestamp:`WK ${c.week} · 剛剛`,unread:true,options:options};
 }
 /* ===== CLUTCH story engine v2: persistent arcs, real consequences =====
@@ -2905,7 +2926,9 @@ function storySnapshot(e,p){
     ovr:p?p.ovr:null,salary:p?p.salary:null,
     contractYears:p?(typeof p.contractYears===`number`?p.contractYears:null):null,
     injuryGames:p?(p.injuryGames||0):0,fatigue:p?(p.fatigue||0):0,
-    hotStreak:p?(p.hotStreak||0):0,
+    hotStreak:p?(p.hotStreak||0):0,streak:team?(team.streak||0):0,
+    unhappy:!!(p&&p.unhappy),tradeRequested:!!(p&&p.tradeRequested),
+    age:p?p.age:null,currentTeamId:p?(p.teamId||null):null,
     ppg:p&&p.stats&&p.stats.games>0?Math.round(p.stats.points/p.stats.games*10)/10:null};
 }
 function storyEnsure(e){
@@ -2968,6 +2991,7 @@ function storyEnsure(e){
       let kind=alias[chain.cat]||chain.cat||`locker_faction`;
       let p=e.players?e.players[chain.playerId]:null;
       let arc=eng.arcs.find(a=>a.status===`active`&&a.playerId===chain.playerId&&a.kind===kind);
+      if(!arc&&p&&typeof dmCtx===`function`){try{let _c=dmCtx(e);if(_c.roster.some(x=>x.id===p.id)&&!storyArcEligible(e,_c,kind,p))continue}catch(err){}}
       if(!arc&&eng.arcs.filter(a=>a.status===`active`).length>=5){
         retainedChains.push(chain);continue;
       }
@@ -2985,6 +3009,29 @@ function storyEnsure(e){
     }
     e.dmChains=retainedChains;
   }
+  /* traded away: close arcs, expire pending DMs, clean captain/mentor refs */
+  try{
+    let team=e.teams[e.userTeamId],rosterIds=new Set(team?team.roster||[]:[]);
+    for(let arc of eng.arcs){
+      if(arc.status===`active`&&arc.playerId&&!rosterIds.has(arc.playerId)){
+        arc.status=`resolved`;arc.outcome=`traded`;arc.pendingSceneId=null;arc.awaitingSince=null;
+      }
+    }
+    if(Array.isArray(e.inboxMessages)){
+      for(let m of e.inboxMessages){
+        if(m&&!m.resolvedOptionId&&m.senderPlayerId&&!rosterIds.has(m.senderPlayerId)&&!m.tradeProposal){
+          m.resolvedOptionId=`expired`;m.unread=false;
+          m.followUpText=`球員已經離隊，呢段對話完結。`;
+        }
+      }
+    }
+    if(e.gmOps){
+      if(e.gmOps.captainId&&!rosterIds.has(e.gmOps.captainId))e.gmOps.captainId=null;
+      if(e.gmOps.mentors)e.gmOps.mentors=Object.fromEntries(Object.entries(e.gmOps.mentors).filter(([k,v])=>rosterIds.has(k)&&rosterIds.has(v)));
+      if(e.gmOps.bonds&&!Array.isArray(e.gmOps.bonds))e.gmOps.bonds=Object.fromEntries(Object.entries(e.gmOps.bonds).filter(([k])=>k.split(`:`).every(id=>rosterIds.has(id))));
+    }
+    if(Array.isArray(e.dmChains))e.dmChains=e.dmChains.filter(ch=>!ch.playerId||rosterIds.has(ch.playerId));
+  }catch(err){}
   return eng;
 }
 function storyRel(e,playerId){
@@ -2995,6 +3042,25 @@ function storyRel(e,playerId){
       promisesKept:0,promisesBroken:0,lastWeek:e.currentWeek};
   }
   return eng.relationships[playerId];
+}
+
+function storyArcEligible(e,c,kind,p){
+  if(!p||!c.roster.some(x=>x.id===p.id))return false;
+  let mm=storyMinutes(e,p),team=c.team,streak=team.streak||0;
+  let unhappy=c.roster.filter(x=>x.unhappy||x.tradeRequested).length;
+  switch(kind){
+    case `minutes_promise`: return (mm.rank>=7&&mm.mins<=22)||(mm.rank>=6&&(p.morale??80)<65);
+    case `trade_rumor`: return !!(p.unhappy||p.tradeRequested||_r(p)<=1||(p.morale??80)<58);
+    case `injury_load`: return (p.injuryGames||0)>0||(p.fatigue||0)>=62;
+    case `contract_year`: return _r(p)<=1;
+    case `rookie_mentor`: return p.age<=23;
+    case `coach_tactics`: return streak<=-2||e.chemistry<70||(p.morale??80)<65;
+    case `locker_faction`: return e.chemistry<70||unhappy>=2;
+    case `streak_pressure`: return Math.abs(streak)>=3;
+    case `rival_return`: return !!c.rivalTeam&&!!(p.formerTeamId&&p.formerTeamId===c.rivalTeam.id);
+    case `role_hierarchy`: return mm.rank>=3&&mm.rank<=6&&((p.morale??80)<70||mm.mins<=28);
+    default: return true;
+  }
 }
 var STORY_ARC_DEFS=[
  {kind:`minutes_promise`,title:`上場時間承諾`,promise:`minutes`,
@@ -3060,6 +3126,7 @@ function storyStartArc(e,c,excludeCats){
     let p=null;try{p=def.pick(c)}catch(err){p=null}
     if(!p||!c.roster.some(x=>x.id===p.id))continue;
     if(active.some(a=>a.playerId===p.id))continue;
+    if(!storyArcEligible(e,c,def.kind,p))continue;
     if((eng.cooldowns[`arc:${def.kind}:${p.id}`]||0)>e.currentWeek)continue;
     if((eng.cooldowns[`topic:${def.kind}`]||0)>e.currentWeek)continue;
     let w=0;try{w=def.weight(c)}catch(err){w=0}
@@ -3095,23 +3162,21 @@ function storyEvaluatePromise(e,arc,promise){
   if(!snap.onRoster){
     kept=promise.type===`stay`?false:null;
   }else if(promise.type===`minutes`||promise.type===`role`||promise.type===`development`){
-    kept=snap.mins>=promise.target-2;
+    kept=promise.target==null?null:snap.mins>=promise.target?true:snap.mins>=promise.target-2?null:false;
   }else if(promise.type===`stay`){
     kept=true;
   }else if(promise.type===`health`){
-    kept=snap.injuryGames===0&&snap.fatigue<=72;
+    kept=snap.injuryGames>0?false:snap.fatigue<=65?true:snap.fatigue<=78?null:false;
   }else if(promise.type===`contract`){
-    kept=(snap.contractYears!=null&&snap.contractYears>=2)||e.ownerTrust>=58;
+    kept=(snap.contractYears!=null&&promise.baselineContractYears!=null&&snap.contractYears>promise.baselineContractYears)?true:(snap.contractYears!=null&&snap.contractYears>=3&&promise.baselineContractYears==null)?null:false;
   }else if(promise.type===`chemistry`||promise.type===`tactics`){
-    kept=e.chemistry>=(promise.baselineChemistry||70)-3;
+    kept=e.chemistry>=(promise.baselineChemistry||70)+2?true:e.chemistry>=(promise.baselineChemistry||70)-2?null:false;
   }else if(promise.type===`results`){
-    kept=(snap.wins-(promise.baselineWins||0))>=(snap.losses-(promise.baselineLosses||0));
+    let _dw=snap.wins-(promise.baselineWins||0),_dl=snap.losses-(promise.baselineLosses||0);kept=_dw>_dl?true:_dw===_dl?null:false;
   }else if(promise.type===`rival`){
-    let g=(e.schedule||[]).filter(x=>x.played&&(x.homeTeamId===e.userTeamId||x.awayTeamId===e.userTeamId)).slice(-1)[0];
-    if(g){
-      let won=g.homeTeamId===e.userTeamId?g.homeScore>g.awayScore:g.awayScore>g.homeScore;
-      kept=won;
-    }else kept=snap.wins>=snap.losses;
+    let g=(e.schedule||[]).filter(x=>x.played&&promise.rivalTeamId&&(x.homeTeamId===promise.rivalTeamId||x.awayTeamId===promise.rivalTeamId)&&(x.homeTeamId===e.userTeamId||x.awayTeamId===e.userTeamId)).slice(-1)[0];
+    if(g){let won=g.homeTeamId===e.userTeamId?g.homeScore>g.awayScore:g.awayScore>g.homeScore;kept=won}
+    else kept=null;
   }
   promise.evaluated=true;
   promise.evaluatedWeek=e.currentWeek;
@@ -3135,6 +3200,9 @@ function storyArcFacts(e,arc,p){
   else bits.push(`你已經唔喺呢隊名單`);
   bits.push(`士氣 ${snap.playerMorale}、對總管信任 ${Math.round(rel.trust)}`);
   if(snap.injuryGames>0)bits.push(`仲要養傷 ${snap.injuryGames} 場`);
+  if(snap.onRoster&&snap.fatigue>=55)bits.push(`疲勞 ${Math.round(snap.fatigue)}`);
+  if(snap.contractYears!=null)bits.push(snap.contractYears<=0?`合約今夏到期`:`合約剩 ${snap.contractYears} 年`);
+  if(Math.abs(snap.streak)>=2)bits.push(snap.streak>0?`球隊連勝 ${snap.streak} 場`:`球隊連敗 ${Math.abs(snap.streak)} 場`);
   if(snap.ppg!=null)bits.push(`場均 ${snap.ppg} 分`);
   return{ snap:snap,prev:prev,rel:rel,text:bits.join(`，`)+`。`};
 }
@@ -3167,37 +3235,37 @@ function storyArcMsg(e,c,arc){
     verdictText=verdict===`kept`
       ?`講得出做得到：承諾到期核對，${duePromise.label}——做到咗，數字企喺你嗰邊。`
       :verdict===`broken`
-        ?`承諾到期核對：${duePromise.label}——冇做到。唔好再用「之後會安排」耍我，經理人已經影低晒。`
+        ?`承諾到期核對：${duePromise.label}——冇做到。唔好再用「之後會安排」耍我，`
         :`承諾到期核對：${duePromise.label}——一半半，唔算兌現，亦未算完全反口。`;
   }else if(stage>1&&arc.flags.resistance){
     verdictText=`上次我冇完全接受你嘅安排，呢幾日更衣室同經理人嗰邊都有反應，件事冇咁易翻篇。`;
   }
-  let relatedName=arc.relatedIds&&arc.relatedIds[0]&&e.players[arc.relatedIds[0]]
+  let relatedName=arc.relatedIds&&arc.relatedIds[0]&&e.players[arc.relatedIds[0]]&&c.roster.some(x=>x.id===arc.relatedIds[0])
     ?e.players[arc.relatedIds[0]].zhName:null;
   let focus={
-    minutes_promise:[`第四節企喺場邊睇人打，我唔想再做觀眾`,`輪換表貼出嚟嗰陣，我第一眼就搵自己個名`,`教練話時間要靠防守賺，但標準成日變`,`交易截止日前，我要知自己係咪真係計劃一部分`,`呢段時間嘅安排，決定我夏天點諗`],
-    trade_rumor:[`記者寫到有鼻子有眼，我要聽你親口講`,`流言冇停，隊友開始用奇怪眼神睇我`,`經理人收到其他隊探價，叫我唔好太投入`,`截止日之前，留定走要有一句實話`,`呢件事點收尾，我會記一世`],
-    injury_load:[`醫療組同教練講法唔一致，我夾喺中間`,`負荷數據升緊，身體唔會講大話`,`復出時間表要真，唔好為咗一場波賭成季`,`季後賽之前，邊個決定我打幾多`,`身體同信任，今次要一齊保住`],
-    contract_year:[`合約年唔等人，經理人要時間表`,`媒體開始寫續約僵局，球迷日日問`,`其他隊嘅數字已經擺喺枱面`,`班主預算同我嘅價值，要攤開講`,`夏天之前，我要知呢度係咪我嘅家`],
-    rookie_mentor:[`新人速度快到我跟唔上，怕一犯錯就被雪`,`導師肯教，但上場時間先係真學費`,`教練開始關鍵時刻用佢，定係只係講吓`,`培養計劃要落到輪換，唔好得口號`,`呢一季點養佢，決定球隊未來三年`],
-    coach_tactics:[`戰術板畫嘅同場上打嘅，唔係同一回事`,`新打法跑咗幾場，效果大家都睇到`,`教練同球員之間，要有人講真話`,`關鍵時刻邊套戰術，唔好臨場先拗`,`信任教練定信任球員，今次要揀邊`],
-    locker_faction:[`更衣室分咗兩桌食飯，唔係小事`,`有人私下放話，派系開始成形`,`隊長壓唔住，記者已經聞到味`,`邊個話事要講清楚，唔好拖到爆`,`呢隊仲係唔係一支球隊，睇今次點拆`],
-    streak_pressure:[`連勝連敗都係壓力，邊個企出嚟孭`,`戰績擺喺度，更衣室每個人都識計數`,`媒體敘事開始失控，要有人定調`,`季後賽席位拉鋸，唔可以再含糊`,`呢段衝刺點帶，全隊都記得`],
-    rival_return:[`對宿敵嗰場，我有嘢要證明`,`舊東家球迷會點招呼我，我都預咗`,`教練會唔會俾我打到尾，定係怕我上頭`,`呢場波唔只係一場，係我嘅名譽戰`,`打完之後，恩怨要點收尾`],
-    role_hierarchy:[`球權順序唔清，我連點練都唔知`,`最後一攻永遠得一個名字，對手太易猜`,`第三選擇定係勝負手，要講明`,`季後賽對位一變，我嘅角色跟唔跟住變`,`定位清楚，我先打得自在`]
-  }[arc.kind]||[`呢件事要推進，唔好原地踏步`,`上次講完之後，情況有新發展`,`壓力升級，唔處理會爆`,`要做決定，唔可以再拖`,`呢件事要收尾，俾個交代`];
+    minutes_promise:[`我想傾吓我嘅上場時間安排`,`輪換排名同分鐘，我想有個講法`,`時間點分配，我想聽你親口講`,`之後嘅輪換計劃，我想知自己喺邊`,`呢段時間嘅安排，我想有個交代`],
+    trade_rumor:[`我嘅去留，我想聽你親口講`,`去留未定，我想知球隊點諗`,`我唔想靠估，想知實情`,`留定走，我要一句實話`,`呢件事點收尾，我會記住`],
+    injury_load:[`我嘅身體狀況，我想同你傾清楚`,`負荷點安排，我想有個講法`,`復出同出場時間，要有真計劃`,`之後邊個決定我打幾多，要講明`,`身體同信任，今次要一齊保住`],
+    contract_year:[`我份合約，我想知球隊有咩計劃`,`續約傾成點，我想有個時間表`,`合約嘅事，我想攤開講`,`球隊預算同我嘅位置，要講清楚`,`夏天之前，我要知呢度係咪我嘅家`],
+    rookie_mentor:[`年輕球員嘅培養，我想傾吓點安排`,`上場機會同培養，點先平衡到`,`培養計劃要落到實處`,`之後點俾機會年輕人，要講明`,`呢一季點養新人，影響成隊未來`],
+    coach_tactics:[`戰術同打法，我想同你傾吓`,`近排嘅打法效果，我想講吓我嘅睇法`,`教練同球員之間，要有人講真話`,`關鍵時刻點打，唔好臨場先拗`,`戰術點定，今次要講清楚`],
+    locker_faction:[`更衣室氣氛，我想同你傾吓`,`隊內關係有啲緊張，要處理`,`邊個話事、點溝通，要講清楚`,`唔好拖到爆，先講明規矩`,`呢隊仲係唔係一支球隊，睇今次點拆`],
+    streak_pressure:[`而家嘅走勢，壓力唔細`,`戰績擺喺度，大家都識計數`,`外界點講我哋，要有人定調`,`之後點行，唔可以再含糊`,`呢段路點帶，全隊都記得`],
+    rival_return:[`嚟緊嗰場對手，我有嘢想證明`,`嗰場波對我有特別意義`,`嗰場點用我，我想知計劃`,`呢場波唔只係一場`,`打完之後，恩怨要點收尾`],
+    role_hierarchy:[`我嘅角色定位，我想講清楚`,`球權同出手順序，我想知點安排`,`我係第幾選擇，要講明`,`之後對位變，我嘅角色跟唔跟住變`,`定位清楚，我先打得自在`]
+  }[arc.kind]||[`呢件事要推進，唔好原地踏步`,`上次講完之後，我想跟進吓`,`壓力升級，唔處理會爆`,`要做決定，唔可以再拖`,`呢件事要收尾，俾個交代`];
   let demand=def.demand;
   let body;
   if(!snap.onRoster){
-    body=`${prevText}${verdictText}而家我已經唔喺 ${c.team.zhName} 名單，著住第二隊波衫先收到你嘅跟進。${f.text}當初講嘅${demand}，而家變成點樣收尾，你自己講。`;
+    body=`${prevText}${verdictText}而家我已經唔喺 ${c.team.zhName} 名單，先收到你嘅跟進。${f.text}當初講嘅${demand}，而家變成點樣收尾，你自己講。`;
   }else if(stage===1){
     body=`${focus[0]}。我想講清楚：${demand}。${f.text}${relatedName?`呢件事唔只關我事，${relatedName} 都睇住球隊點處理。`:``}你俾我一個真答覆，唔好場面說話。`;
   }else if(stage===2){
     body=`${prevText}${verdictText}${focus[1]}。${f.text}我唔係嚟吵，係嚟核對：講過嘅嘢，而家算唔算數？`;
   }else if(stage===3){
-    body=`${prevText}${verdictText}${focus[2]}。${f.text}經理人同更衣室都已經介入，再拖落去，媒體會幫我哋寫結局。`;
+    body=`${prevText}${verdictText}${focus[2]}。${f.text}件事拖得越耐，越難收科，我想今日有進展。`;
   }else if(stage===4){
-    body=`${prevText}${verdictText}${focus[3]}。${f.text}呢一步行錯，唔只係我唔開心，係成隊嘅信任同交易價值一齊跌。`;
+    body=`${prevText}${verdictText}${focus[3]}。${f.text}呢一步點行，會影響我對球隊嘅信任。`;
   }else{
     body=`${prevText}${verdictText}${focus[4]}。${f.text}今日要收尾：留低一齊衝、重新定規矩，定係好聚好散，你揀。`;
   }
@@ -3260,7 +3328,7 @@ function storyArcMsg(e,c,arc){
   }
   let msg=dmMsg(c,arc.kind,p,
     `【${arc.title} ${stage}/5】${focus[stage-1]}`,
-    `劇情推進 ${stage}/5 · 信任 ${Math.round(rel.trust)} · ${body}`,
+    body,
     opts);
   msg.id=`dm_arc_${arc.kind}_w${c.week}_${arc.id}`;
   msg.storyArcId=arc.id;msg.storySceneId=sceneId;msg.storyStage=stage;
@@ -3349,14 +3417,15 @@ function storyApplyChoice(e,msg,opt){
     e.players={...e.players,[p.id]:{...cur,storyTrust:Math.round(rel.trust),
       tradeValueDelta:rel.tradeValueDelta}};
   }
-  if(meta.promiseType&&stage<5){
-    let target=storyPromiseTarget(e,arc,p,meta.promiseType);
+  if(meta.promiseType){
+    let target=storyPromiseTarget(e,arc,p,meta.promiseType);if(meta.path===`negotiate`&&target!=null&&p)target=Math.max(storyMinutes(e,p).mins+1,target-2);
     arc.promises.push({id:`promise_${arc.id}_s${stage}`,type:meta.promiseType,
       playerId:arc.playerId,stage:stage,createdWeek:e.currentWeek,
       dueWeek:e.currentWeek+(meta.delay||2),target:target,
       baselineWins:e.teams[e.userTeamId].wins||0,
       baselineLosses:e.teams[e.userTeamId].losses||0,
-      baselineChemistry:e.chemistry,
+      baselineChemistry:e.chemistry,baselineContractYears:p&&typeof p.contractYears===`number`?p.contractYears:null,
+      baselineMins:p?storyMinutes(e,p).mins:null,rivalTeamId:arc.flags.rivalTeamId||null,partial:meta.path===`negotiate`,
       label:opt.label,status:`pending`,evaluated:false});
   }
   arc.flags[`path_s${stage}`]=meta.path||opt.id;
@@ -3607,7 +3676,7 @@ function gmOpsWeeklyTick(o){
   }
   if(Math.random()<.4){
     let t=others[Math.floor(Math.random()*others.length)];
-    let p=t?t.roster.map(id=>o.players[id]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr)[0]:null;
+    let p=t?t.roster.map(id=>o.players[id]).filter(Boolean).filter(x=>x.unhappy||x.tradeRequested||(x.morale??80)<60).sort((a,b)=>b.ovr-a.ovr)[0]:null;
     if(t&&p)ev(`流言：${t.zhName} 嘅 ${p.name} 唔滿意球隊方向，經理人已經放風。`);
   }
   ops.week=o.currentWeek;ops.apLeft=ops.apTotal||4;
@@ -3677,6 +3746,85 @@ function gmOpsRejectOffer(prev,offerId){
 try{window.__CLUTCH_GMOPS__={version:GM_OPS_VERSION,ensure:gmOpsEnsure,
   view:gmOpsView,allocate:gmOpsAllocate,weeklyTick:gmOpsWeeklyTick,
   kinds:GM_OPS_KINDS}}catch(err){}
+
+function dmSceneEligible(c,sc,p){
+  if(!p||!c.roster.some(x=>x.id===p.id))return false;
+  let e=c.state,mm=storyMinutes(e,p),streak=c.streak||0;
+  let unhappy=c.roster.filter(x=>x.unhappy||x.tradeRequested).length;
+  let ppg=p.stats&&p.stats.games>0?p.stats.points/p.stats.games:0;
+  switch(sc.cat){
+    case `family_private`: case `family_new_baby`: case `media_podcast`:
+    case `sponsor_shoe`: case `sponsor_appearance`: case `community_clinic`:
+    case `community_foundation`: case `charity_gala`: case `hometown_game`:
+    case `buyout_market`: case `two_way_contract`: case `contract_option`:
+    case `allstar_snub`: case `award_mvp`: case `award_dpoy_mip`:
+    case `playoff_matchup`: case `film_room`: case `travel_fatigue`:
+    case `teammate_bond`: case `defense_assignment`:
+      return false; /* no supporting state in save: never invent it */
+    case `role_minutes`: case `coach_rotation`:
+      return mm.rank>=6&&mm.mins<=24;
+    case `role_starter`: case `clutch_shots`:
+      return mm.rank>=2&&mm.rank<=5&&(p.morale??80)<72;
+    case `contract_extension`: case `free_agency`: case `agent_call`:
+      return _r(p)<=1;
+    case `trade_rumor`:
+      return !!(p.unhappy||p.tradeRequested||_r(p)<=1||(p.morale??80)<58);
+    case `trade_request_soft`:
+      return !!(p.unhappy||p.tradeRequested||(p.morale??80)<58);
+    case `teammate_friction`: case `locker_faction`: case `media_leak`:
+      return e.chemistry<68||unhappy>=2;
+    case `coach_tactics`: case `coach_security`:
+      return streak<=-2||e.chemistry<70;
+    case `injury_return`: return (p.injuryGames||0)>0;
+    case `load_management`: case `xmas_spotlight`:
+      return (p.fatigue||0)>=62||(p.injuryGames||0)>0;
+    case `mentor_vet`: return p.age>=30&&c.young&&c.young.age<=23&&(c.young.morale??80)<70;
+    case `rookie_adapt`: case `rookie_gleague`: case `offseason_training`:
+      return p.age<=23;
+    case `allstar_vote`: return ppg>=24;
+    case `playoff_pressure`: return c.week>=11;
+    case `owner_expectation`: return streak<=-3||e.ownerTrust<50;
+    case `captain_leadership`:
+      return !(e.gmOps&&e.gmOps.captainId&&c.roster.some(x=>x.id===e.gmOps.captainId));
+    case `slump_confidence`: return (p.hotStreak||0)<0||(p.morale??80)<58;
+    case `hot_streak_role`: return (p.hotStreak||0)>=2;
+    case `revenge_former_team`:
+      return !!(c.rivalTeam&&p.formerTeamId&&p.formerTeamId===c.rivalTeam.id);
+    case `cap_side_deal`: return _r(p)<=1&&c.payroll>=170;
+    case `postgame_routine`: return p.age>=32;
+    default: return true;
+  }
+}
+function hqSceneEligible(e,c,cat){
+  let team=c.team,streak=team.streak||0;
+  let unhappy=c.roster.filter(x=>x.unhappy||x.tradeRequested).length;
+  switch(cat){
+    case `family`: case `media`: case `fans`: case `community`:
+    case `travel`: case `shoes`: case `world`: case `hometown_return`:
+    case `charity_night`: case `option_year`: case `buyout_vet`:
+    case `film_session`: case `allstar`: case `awards`:
+      return false;
+    case `contract`: case `agent_pressure`: case `free_agency_eve`:
+      return !!c.contractYear;
+    case `locker`: case `leak`: case `faction`:
+      return e.chemistry<68||unhappy>=2;
+    case `load`: return c.tired&&(c.tired.fatigue||0)>=62;
+    case `injury`: return !!c.hurt;
+    case `rookie`: case `gleague_callup`: case `offseason_plan`:
+      return !!(c.young&&c.young.age<=23);
+    case `coach`: return streak<=-2||e.chemistry<70;
+    case `owner`: return e.ownerTrust<55||streak<=-3;
+    case `slump`: return (c.cold&&(c.cold.hotStreak||0)<0)||(c.cold&&(c.cold.morale??80)<55);
+    case `breakout`: return !!(c.hot&&(c.hot.hotStreak||0)>=2);
+    case `captain_vote`:
+      return !(e.gmOps&&e.gmOps.captainId&&c.roster.some(x=>x.id===e.gmOps.captainId));
+    case `revenge`: {let rt2=c.rivalTeam||c.opp;return !!(rt2&&c.roster.some(x=>x.formerTeamId===rt2.id))}
+    case `playoff_push`: return c.week>=12;
+    case `streak_win`: return streak>=3;
+    case `streak_lose`: return streak<=-3;
+    default: return true;
+  }
+}
 var DM_SCENES=[
 {cat:`role_minutes`,w:c=>5+(c.sixth&&(c.sixth.morale??80)<72?5:0),who:c=>c.sixth,
  sub:c=>`私訊：第四節，我想留在場上`,
@@ -3971,7 +4119,7 @@ var DM_SCENES=[
    without touching the cap. Whatever the GM chooses, the story
    continues for two more acts (league probe, verdict) and calls
    back to the exact path taken. */
-{cat:`cap_side_deal`,w:c=>c.week>=3&&c.week<=10?(c.payroll>185?52:c.contractYear?40:28):0,who:c=>c.star,
+{cat:`cap_side_deal`,w:c=>c.week>=3&&c.week<=10?6:0,who:c=>c.star,
  sender:c=>({type:`agent`,name:`${c.star.zhName} 的經理人`,role:`PLAYER AGENT · 合約事務`}),
  sub:c=>`私訊：有個方法，可以留住 ${c.star.zhName} 又不爆帽`,
  body:(c,p)=>`總管，我直說了。${c.team.zhName} 而家團隊薪資 $${c.payroll}M，${c.payroll>185?`已經在豪華稅區，再加碼老闆要付天價稅`:`離稅線不遠，續約空間很有限`}。${p.zhName} 想留下來，但市場價就係市場價。我有個「創意方案」：合約數字壓低啲，差額用場外代言和未來承諾補——贊助商那邊我已經談好，文件唔會寫進聯盟申報。大家都贏，只要沒人多問。`,
@@ -4069,6 +4217,22 @@ function dmPackChain(c,chain,p){
 }
 /* stage 2/3 follow-ups: each calls back to the GM's earlier choice */
 function dmChainMsg(c,chain,p){
+  if(chain.cat!==`cap_side_deal`){
+    let prev0=chain.prevLabel||`你之前嘅答覆`;
+    let onR=c.roster.some(x=>x.id===p.id);
+    let mm0=storyMinutes(c.state,p);
+    let fact0=onR?`球隊而家 ${c.wins}-${c.losses}，我計劃上場 ${mm0.mins} 分鐘（輪換第 ${mm0.rank}），士氣 ${p.morale??80}。`
+      :`我已經唔喺 ${c.team.zhName} 名單。`;
+    let body0=onR?`上次你講「${prev0}」。${fact0}我想跟進吓：嗰件事而家點，下一步係咩？`
+      :`上次你講「${prev0}」。${fact0}之前講嘅嘢，而家要點收尾，你講句實話。`;
+    let opts0=[
+      dmOpt(`follow_through`,`「我講過嘅話算數，按計劃推進。」`,`兌現承諾 · 士氣 +6 · 默契 +4`,{morale:6,chemistry:4,playerMorale:8},`上次答應你嘅，我冇忘。計劃照走。`,`好，我信你。`,{cat:chain.cat,delay:3,stage:3}),
+      dmOpt(`adjust`,`「情況有變，我哋調整做法。」`,`靈活處理 · 老闆信任 +2`,{ownerTrust:2,morale:1,playerMorale:2},`計劃要跟現實走，調整唔係反悔。`,`行，你解釋清楚就好。`,{cat:chain.cat,delay:3,stage:3}),
+      dmOpt(`delay_more`,`「再俾我啲時間，唔好急。」`,`拖延 · 士氣 -3`,{morale:-3,fanHype:2,playerMorale:-5},`時機未到，再等等。`,`……呢句我聽過喇。`,{cat:chain.cat,delay:2,stage:3})];
+    let msg0=dmMsg(c,chain.cat,p,`跟進：${chain.prevSubject||`之前傾過嘅事`}`,body0,opts0);
+    msg0.id=`dm_chain_${chain.cat}_w${c.week}_${Date.now()}`;
+    return msg0;
+  }
   let pack=dmPackChain(c,chain,p);
   if(pack){
     let msg=dmMsg(c,chain.cat,p,pack.subject,pack.body,pack.opts,
@@ -4163,6 +4327,7 @@ function ir(e,t,exclude){
     if(!(w>0))continue;
     let p=sc.who(c);
     if(!p)continue;
+    if(!dmSceneEligible(c,sc,p))continue;
     let sceneKey=`legacy:${sc.cat}:${p.id}`;
     if(eng.seenSceneIds.includes(sceneKey))continue;
     if((eng.cooldowns[`topic:${sc.cat}`]||0)>e.currentWeek)continue;
@@ -4853,7 +5018,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
     if(_r(p)<=1)return Object.assign(base,{id:`contract`,cat:`contract_extension`,title:`合約年`,
       open:`${v.open}我份約剩返 ${_r(p)<=0?`今個夏天就到期`:`一年`}，而家 $${p.salary}M。經理人每日打嚟問進展，我喺場上打緊波，個腦諗緊下年喺邊。${grudgeLine||``}`,
       rounds:[
-        {line:`外面有隊肯俾我長約，數字唔差。你哋到底有冇計劃留我，定係等我打完先算？`,
+        {line:`我份約就到期。你哋到底有冇計劃留我，定係等我打完先算？`,
          choices:[
            C(`「有計劃。續約框架我今個月內俾你。」`,`俾時間表 · 信任 +`,13,{morale:2,ownerTrust:-1},`有時間表就好。我唔想再估估下。`,{promise:`今個月內俾續約框架`}),
            C(`「打好呢季，夏天市場會俾你答案。」`,`拖延 · 經理人唔滿意`,-9,{ownerTrust:1,morale:-2},`即係叫我自己去市場試水溫啦。好。`),
@@ -4876,7 +5041,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
            C(`「你得嘅。低潮邊個都有，我哋陪你捱過。」`,`力撐 · 士氣 +`,13,{morale:3,chemistry:1},`……多謝。好耐冇人咁同我講。`),
            C(`「數據唔會呃人，你要自己調整。」`,`講數據 · 冷淡`,-7,{ownerTrust:1,morale:-2},`數據我自己都睇到。我想聽嘅唔係呢啲。`),
            C(`「我幫你安排特訓同心理支援，唔使自己頂。」`,`實際支援`,10,{morale:2},`好，我試吓。唔想再一個人頂。`,{promise:`安排特訓同支援`})]},
-        {line:`${mate.name} 尋日訓練嗰陣當住全隊笑我投唔入。我笑住應佢，但返到屋企成晚瞓唔着。`,
+        {line:`我而家信心好低，連訓練都驚射失。你覺得我應該點調整？`,
          choices:[
            C(`「呢啲玩笑過火喇，我會同佢講。」`,`保護球員 · 默契 +`,11,{chemistry:2},`唔使鬧大，提一提佢就得。多謝你。`,{promise:`提隊友唔好再笑佢`}),
            C(`「更衣室就係咁，唔好咁玻璃心。」`,`唔當一回事 · 記仇`,-14,{chemistry:-2,morale:-2},`玻璃心……好，我記住。`,{grudge:`隊友笑佢嗰陣你話佢玻璃心`}),
@@ -4886,15 +5051,15 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
            C(`「會。關鍵波我仲信你。」`,`信任到底`,14,{morale:3,chemistry:1},`好，嗰球我一定入俾你睇。`,{promise:`關鍵時刻仲信佢`}),
            C(`「睇狀態啦，邊個熱邊個打。」`,`現實主義`,-2,{ownerTrust:1},`公平……但係好刺耳。`),
            C(`「暫時俾其他人打，你抖吓先。」`,`雪藏 · 信心崩`,-12,{morale:-3},`明。我坐返低先。`,{grudge:`低潮嗰陣你雪藏佢`})]}]});
-    if(idx>=5)return Object.assign(base,{id:`bench`,cat:`role_minutes`,title:`上場時間`,
-      open:`${v.open}我知我唔係球星，但我每日練到最夜，上場得嗰幾分鐘，仲要一犯錯就俾人換落嚟。${grudgeLine||``}`,
+    if(idx>=5&&storyMinutes(e,p).mins<=24)return Object.assign(base,{id:`bench`,cat:`role_minutes`,title:`上場時間`,
+      open:`${v.open}我知我唔係球星，但我每日練到最夜，而家計劃上場 ${storyMinutes(e,p).mins} 分鐘，我想爭取穩定啲嘅時間。${grudgeLine||``}`,
       rounds:[
         {line:`我 OVR ${p.ovr}，唔係話要正選，但俾我穩定嘅輪換時間得唔得？忽上忽下，我點搵節奏？`,
          choices:[
            C(`「我同教練傾，俾你固定輪換時段。」`,`爭取時間 · 士氣 +`,12,{morale:2,chemistry:1},`真㗎？咁我唔使每場都驚俾人遺忘。`,{promise:`俾佢固定輪換時段`}),
            C(`「時間要自己搶，訓練嗰陣俾教練睇到。」`,`靠自己`,-3,{ownerTrust:1},`我已經練到最夜喇……好啦，再練。`),
            C(`「而家陣容就係咁，你要有耐性。」`,`敷衍 · 失望`,-10,{morale:-2},`耐性我有，但青春冇。`)]},
-        {line:`有隊波嘅球探同我經理人接觸過，話俾我更多時間。我唔想走，但我都想打波。`,
+        {line:`我唔想走，但我都想打波。如果時間一直咁少，我好難證明自己。`,
          choices:[
            C(`「留低，我保證你嘅機會會嚟。」`,`挽留承諾`,10,{chemistry:2},`好，我信你一次。唔好令我後悔。`,{promise:`保證佢嘅機會會嚟`}),
            C(`「有好機會我唔阻你，但交易要啱價。」`,`放行 · 更衣室震動`,-4,{ownerTrust:2,chemistry:-1},`……原來我喺你心目中係咁嘅價。`),
@@ -4925,7 +5090,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
     return Object.assign(base,{id:`checkin`,cat:`teammate_friction`,title:`更衣室近況`,
       open:`${v.open}冇咩大事，就係想同你傾吓。呢隊波而家 ${team.wins} 勝 ${team.losses} 負，氣氛你都感覺到。${grudgeLine||``}`,
       rounds:[
-        {line:`老實講，更衣室而家分咗幾枱食飯。贏波嗰陣冇事，一輸就互相指責。你有冇打算做啲嘢？`,
+        {line:`老實講，我想傾吓更衣室氣氛。贏輸都有壓力，大家點溝通先唔會散？你有冇打算做啲嘢？`,
          choices:[
            C(`「我會搞隊波活動，拉返埋一齊。」`,`團建 · 默契 +`,11,{chemistry:3},`好啊，好耐冇一齊食飯喇。`,{promise:`搞活動拉埋全隊`}),
            C(`「職業球員自己處理，唔使我湊。」`,`放任`,-8,{chemistry:-1},`……咁就繼續分枱啦。`),
@@ -5798,7 +5963,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
              {tone:`坦承`,label:`「責任喺我度，陣容係我砌嘅。教練我撐到底。」`,sub:`承擔 · 更衣室穩定`,fx:{chemistry:3,morale:2,ownerTrust:-1},poll:{fan:2,owner:-2,player:4},reply:`教練喺門口聽到，低頭冇講嘢，但眼神唔同咗。`},
              {tone:`推卸`,label:`「戰術執行係教練組嘅事，我唔方便評論。」`,sub:`推卸 · 教練心寒`,fx:{chemistry:-3,morale:-2},poll:{fan:-2,owner:1,player:-4},reply:`記者即刻寫：「總管同教練割席」。更衣室氣氛再跌。`},
              {tone:`強硬`,label:`「邊個而家叫炒教練，邊個唔識籃球。」`,sub:`強硬護短 · 兩極`,fx:{fanHype:-1,morale:2},poll:{fan:-2,owner:-1,player:3},reply:`球迷留言兩極，但球員嗰邊明顯受落。`}]},
-          {q:(prev)=>prev===`推卸`?`你唔評論教練，係咪代表佢已經冇你支持？`:`${star.name} 最近狀態低迷，係咪同更衣室矛盾有關？`,
+          {q:(prev)=>prev===`推卸`?`你唔評論教練，係咪代表佢已經冇你支持？`:`${star.name} 喺連敗入面角色有冇變？更衣室氣氛點？`,
            opts:[
              {tone:`低調`,label:`「更衣室冇問題，輸波係全隊嘅事。」`,sub:`低調護隊`,fx:{chemistry:2},poll:{fan:0,owner:1,player:3},reply:`${star.name} 賽後主動同記者講：「總管講得啱。」`},
              {tone:`坦承`,label:`「有啲摩擦，我哋處理緊，唔會俾佢爛落去。」`,sub:`坦承 · 傳媒追打`,fx:{fanHype:1,chemistry:1},poll:{fan:2,owner:-1,player:1},reply:`記者追問邊個同邊個，你笑而不答，頭條照出。`},
@@ -5837,7 +6002,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
              {tone:`坦承`,label:`「我哋睇緊市場，但唔會亂簽人。」`,sub:`務實`,fx:{ownerTrust:1},poll:{fan:1,owner:2,player:1},reply:`記者抄低，球迷開始估邊個救兵。`},
              {tone:`強硬`,label:`「我哋班後備頂得住，唔使救兵。」`,sub:`撐後備`,fx:{morale:2,chemistry:1},poll:{fan:0,owner:0,player:3},reply:`後備球員聽到，訓練嗰陣特別落力。`},
              {tone:`推卸`,label:`「輪換係教練嘅事。」`,sub:`推卸`,fx:{chemistry:-2},poll:{fan:-1,owner:-1,player:-3},reply:`教練黑面，記者有嘢寫。`}]},
-          {q:`有傳聞話球隊之前知佢有傷仲要佢打，係咪真？`,
+          {q:`球隊點確保唔會俾佢帶傷上陣？`,
            opts:[
              {tone:`坦承`,label:`「絕對冇。球員健康永遠行先，醫療紀錄可以查。」`,sub:`企硬澄清`,fx:{ownerTrust:2,fanHype:1},poll:{fan:2,owner:2,player:3},reply:`傳聞即刻降溫，醫療組都鬆一口氣。`},
              {tone:`低調`,label:`「唔回應傳聞。」`,sub:`冷處理 · 傳聞發酵`,fx:{fanHype:-2},poll:{fan:-3,owner:-1,player:-1},reply:`唔回應即係俾人繼續寫，頭條越寫越誇張。`},
@@ -5866,7 +6031,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
              {tone:`低調`,label:`「一場一場打，唔好諗太遠。」`,sub:`低調穩陣`,fx:{chemistry:1,ownerTrust:1},poll:{fan:1,owner:2,player:1},reply:`教練最鍾意呢種答案。`},
              {tone:`強硬`,label:`「點解唔諗？呢隊波就係為冠軍而砌。」`,sub:`霸氣宣言`,fx:{fanHype:4,morale:2},poll:{fan:5,owner:0,player:3},reply:`球迷即刻整圖洗版，氣勢爆棚。`},
              {tone:`幽默`,label:`「諗緊㗎，連遊行路線都諗埋。」`,sub:`幽默 · 唔好立flag`,fx:{fanHype:3},poll:{fan:4,owner:-1,player:2},reply:`全場大笑，頭條輕鬆好睇。`}]},
-          {q:`${star.name} 打到MVP級數，你會唔會幫佢造勢？`,
+          {q:`${star.name} 喺連勝入面表現突出，你點評價佢？`,
            opts:[
              {tone:`坦承`,label:`「佢值得MVP，我哋全隊都撐佢。」`,sub:`撐球星`,fx:{morale:2,fanHype:2},poll:{fan:3,owner:0,player:4},reply:`${star.name} 賽後主動多謝球隊。`},
              {tone:`低調`,label:`「獎項順其自然，冠軍行先。」`,sub:`團隊優先`,fx:{chemistry:2},poll:{fan:1,owner:1,player:1},reply:`更衣室氣氛再好啲。`},
@@ -5883,7 +6048,7 @@ hqFig=({ap,kind,pose,mood,bg,trim,text,number,tie,h,anim,flip})=>{
              {tone:`低調`,label:`「唔評論個別球員，我哋只做對球隊好嘅事。」`,sub:`標準答案`,fx:{chemistry:1},poll:{fan:0,owner:1,player:1},reply:`記者冇料到，但更衣室安心。`},
              {tone:`坦承`,label:`「我哋喺市場好活躍，有消息會第一時間公布。」`,sub:`坦承 · 流言升溫`,fx:{fanHype:2,chemistry:-1},poll:{fan:3,owner:0,player:-2},reply:`幾個球員開始唔安樂。`},
              {tone:`幽默`,label:`「最危險係我，唔做交易球迷鬧，做咗又鬧。」`,sub:`幽默化解`,fx:{fanHype:2},poll:{fan:3,owner:0,player:1},reply:`全場笑，問題輕輕帶過。`}]},
-          {q:`有傳聞話 ${outP.name} 已經喺交易桌上，係咪真？`,
+          {q:`截止前陣容會唔會郁？球員點先唔會由新聞知自己去留？`,
            opts:[
              {tone:`坦承`,label:`「我同佢傾過，佢知球隊計劃，唔會俾佢睇新聞先知。」`,sub:`尊重球員`,fx:{chemistry:2,morale:1},poll:{fan:1,owner:1,player:3},reply:`${outP.name} 嗰邊點頭，冇爆。`},
              {tone:`低調`,label:`「流言唔回應。」`,sub:`冷處理`,fx:{morale:-1},poll:{fan:-1,owner:1,player:-2},reply:`${outP.name} 訓練嗰陣心不在焉。`},
@@ -6383,8 +6548,8 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
   let [note,setNote]=v.useState(poss===`user`?`左下搖桿移動持球人，製造空位再出手`:`左下搖桿移動防守者，貼住王牌`);
   let stRef=v.useRef(null);
   if(!stRef.current){
-    let spots=[[-78,0],[-90,-.78],[-90,.8],[-50,-.55],[-34,.46]];
-    let oSpots=[[-71,-.04],[-83,-.74],[-83,.76],[-44,-.5],[-28,.42]];
+    let spots=[[-72,0],[-92,-.92],[-92,.94],[-46,-.72],[-30,.62]];
+    let oSpots=[[-64,-.06],[-85,-.88],[-85,.9],[-40,-.66],[-24,.56]];
     stRef.current={
       t:0,last:0,done:false,joy:{x:0,y:0},burst:0,contest:false,
       ctrl:0,handler:0,shotAt:6+Math.random()*3,
@@ -6403,7 +6568,7 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
       let dtm=Math.min(.1,(now-S.last)/1000);S.last=now;S.t+=dtm;
       /* --- update --- */
       let me=poss===`user`?S.mates[S.handler]:S.opps[S.ctrl];
-      let spd=(S.burst>0?46:30)*dtm;if(S.burst>0)S.burst-=dtm;
+      let spd=(S.burst>0?58:38)*dtm;if(S.burst>0)S.burst-=dtm;
       me.x=Math.max(-95,Math.min(8,me.x+S.joy.x*spd));
       me.z=Math.max(-.82,Math.min(.84,me.z+S.joy.y*spd*.045));
       let joyMag=Math.hypot(S.joy.x,S.joy.y);
@@ -6423,9 +6588,9 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
         /* defenders shadow their man, on-ball defender presses handler */
         S.opps.forEach((d,i)=>{
           let target=S.mates[i===S.handler?S.handler:i];
-          let tx=target.x+4.5,tz=target.z;
+          let tx=target.x+7,tz=target.z;
           let dx=tx-d.x,dz=tz-d.z,dist=Math.hypot(dx,dz*40);
-          let v2=(i===S.handler?26:16)*dtm;
+          let v2=(i===S.handler?19:13)*dtm;
           if(dist>1){d.x+=dx/dist*Math.min(dist,v2);d.z+=dz/dist*Math.min(dist,v2)/40}
         });
         let left=Math.max(0,14-S.t);if(Math.ceil(left)!==S.lastClock){S.lastClock=Math.ceil(left);setClock14(S.lastClock)}
@@ -6448,9 +6613,9 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
         }
       }
       /* --- draw court (existing hlCourt) --- */
-      let cam={proj:true,W:W,H:H,dir:1,cx:-40,vw:236,horizon:138,band:252,
+      let cam={proj:true,W:W,H:H,dir:1,cx:-58,vw:150,horizon:132,band:318,
         pBase:0,shadow:`rgba(0,0,0,0.4)`};
-      cam.pBase=(W/cam.vw)*.92;
+      cam.pBase=3.05;
       hlCourt(ctx,W,H,cam,`#282730`,`#C99658`,`rgba(255,255,255,0.85)`,userTeam.primary);
       hlHoopAt(ctx,cam,0,1,0,`back`);
       let all=[
@@ -6485,9 +6650,12 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
           ctx.fillStyle=`#EA580C`;ctx.beginPath();ctx.arc(bx,by,4.6*pr.s,0,Math.PI*2);ctx.fill();
           ctx.strokeStyle=`rgba(0,0,0,.5)`;ctx.lineWidth=1;ctx.stroke();
           ctx.beginPath();ctx.moveTo(bx-4.6*pr.s,by);ctx.lineTo(bx+4.6*pr.s,by);ctx.stroke()}
-        if(isCtrl||hasBall){ctx.fillStyle=`#F6B81B`;
-        ctx.font=`800 ${Math.round(7.5*pr.s)}px sans-serif`;ctx.textAlign=`center`;
-        ctx.fillText(En(m.p.name).split(` `).pop(),pr.x,pr.y+15*pr.s)}
+        if(isCtrl||hasBall){ctx.font=`800 ${Math.round(7.5*pr.s)}px sans-serif`;ctx.textAlign=`center`;
+        let _nm=(m.p.zhName&&m.p.zhName!==m.p.name?m.p.zhName:En(m.p.name).split(` `).pop()).slice(0,9);
+        let _nw=ctx.measureText(_nm).width+10;
+        ctx.fillStyle=`rgba(5,8,13,.72)`;ctx.fillRect(pr.x-_nw/2,pr.y-46*pr.s,_nw,11*pr.s);
+        ctx.fillStyle=`#F6B81B`;
+        ctx.fillText(_nm,pr.x,pr.y-37*pr.s)}
       });
       if(S.passBall){
         let a=S.mates[S.passBall.from],b=S.mates[S.passBall.to],t2=Math.min(1,S.passBall.t);
@@ -6519,7 +6687,7 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
       if(open>bestOpen){bestOpen=open;best=i}});
     if(S.passBall)return;
     S.passBall={from:S.handler,to:best,t:0};
-    setNote(`傳俾 ${S.mates[best].p.name}，佢嗰邊空位最大`);
+    setNote(`傳俾 ${En(S.mates[best].p.name).split(` `).pop()}`);
   };
   let doBurst=()=>{
     if(S.done)return;J.playClick();
@@ -6547,11 +6715,11 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
     let distRim=Math.hypot(me.x,me.z*34);
     let kind=distRim>50?`three`:distRim<18?`rim`:`mid`;
     let defDist=Math.hypot(me.x-d.x,(me.z-d.z)*40);
-    let openQ=Math.max(-.06,Math.min(.13,(defDist-8)/22*.13));
-    let timingQ=.09-Math.abs(v2-.78)*.34;
+    let openQ=Math.max(-.10,Math.min(.17,(defDist-8)/20*.17));
+    let timingQ=.16-Math.abs(v2-.78)*.42;
     finish({shooter:me.p,kind:kind,three:kind===`three`,
       quality:openQ+timingQ+(S.burst>0?.02:0),
-      msg:`${me.p.name} ${defDist>18?`空位`:defDist<8?`俾人貼住`:``}${kind===`three`?`三分`:kind===`rim`?`籃下`:`中距離`}出手（時機${Math.abs(v2-.78)<.1?`完美`:Math.abs(v2-.78)<.25?`唔錯`:`差`})`});
+      msg:`${En(me.p.name).split(` `).pop()} ${defDist>18?`空位`:defDist<8?`貼身`:``}${kind===`three`?`三分`:kind===`rim`?`籃下`:`中距離`}（時機${Math.abs(v2-.78)<.1?`完美`:Math.abs(v2-.78)<.25?`唔錯`:`差`}）`});
   };
   let doSteal=()=>{
     if(poss===`user`||S.done||S.t<S.stealCd)return;J.playClick();
@@ -6592,13 +6760,13 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
     onPointerDown:hold?shootDown:undefined,
     onPointerUp:hold?shootUp:undefined,
     style:{width:64,height:64,borderRadius:`50%`,border:`2px solid ${color}`,
-      background:`rgba(10,14,22,.78)`,color:`#fff`,fontWeight:900,fontSize:13,
+      background:`rgba(10,14,22,.55)`,color:`#fff`,fontWeight:900,fontSize:13,
       touchAction:`none`,userSelect:`none`,WebkitUserSelect:`none`},
     children:[q.jsx(`div`,{children:label}),
       q.jsx(`div`,{style:{fontSize:8,color:`#94A3B8`,fontWeight:700},children:sub})]},label);
   return q.jsxs(`div`,{children:[
     q.jsxs(`div`,{style:{position:`relative`},children:[
-      q.jsx(`canvas`,{ref:canvasRef,width:720,height:520,
+      q.jsx(`canvas`,{ref:canvasRef,width:720,height:600,
         onPointerDown:onPointer,onPointerMove:onPointer,
         onPointerUp:onPointer,onPointerCancel:onPointer,
         className:`block w-full touch-none rounded-2xl border border-white/[0.1]`}),
@@ -6620,12 +6788,12 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
         onPointerDown:(e)=>{e.currentTarget.setPointerCapture(e.pointerId);joyMove(e)},
         onPointerMove:(e)=>{if(e.buttons)joyMove(e)},
         onPointerUp:joyEnd,onPointerCancel:joyEnd,
-        style:{position:`absolute`,left:14,bottom:14,width:104,height:104,
+        style:{position:`absolute`,left:12,bottom:12,width:92,height:92,opacity:.62,
           borderRadius:`50%`,border:`2px solid rgba(255,255,255,.35)`,
-          background:`rgba(10,14,22,.55)`,touchAction:`none`,
+          background:`rgba(10,14,22,.32)`,touchAction:`none`,
           display:`flex`,alignItems:`center`,justifyContent:`center`},
         children:q.jsx(`div`,{style:{width:46,height:46,borderRadius:`50%`,
-          background:`rgba(246,184,27,.9)`,border:`2px solid #fff`,
+          background:`rgba(246,184,27,.55)`,border:`2px solid rgba(255,255,255,.7)`,
           pointerEvents:`none`}})}),
       q.jsxs(`div`,{style:{position:`absolute`,right:12,bottom:12,display:`flex`,
         flexDirection:`column`,gap:8,alignItems:`flex-end`},children:
@@ -6644,6 +6812,7 @@ var gmManual=({lineup,oppLineup,userTeam,oppTeam,poss,onDone})=>{
   ]});
 };
 
+try{window.__CLUTCH_SHOT__=gmShotProb;window.__CLUTCH_MANUAL_RENDER__=(el,props)=>{b.createRoot(el).render(q.jsx(gmManual,props))}}catch(err){}
 /* 教練模式戰術板：同一球場 + pixel 球員企位 + 路線 */
 var gmBoard=({lineup,userTeam,shooterId,play})=>{
   let ref=v.useRef(null);
@@ -6723,7 +6892,26 @@ var dc=({homeTeam:e,awayTeam:t,userTeam:n,oppTeam:r,userRoster:i,oppRoster:a,hom
     setHs(nh);setAs(na);setClock(Math.max(0,nclock));setCredits(cr);
     setLog(prev=>[msg,...prev].slice(0,8));
     let nd=userHome?nh-na:na-nh;
-    if(nclock<=0||(Math.abs(nd)>12&&nclock<40)){
+    if(Math.abs(nd)>8&&nclock>0){
+      /* no longer close: simulate the rest, don't force possession-by-possession */
+      let fh=nh,fa=na,clk=nclock,turn=Math.random()<.5;
+      while(clk>0){
+        clk-=16+Math.random()*10;
+        let star2=turn?shooter:oppStar;
+        let three2=Math.random()<.38;
+        let made2=Math.random()<gmShotProb(three2?`three`:`mid`,star2,null,{late:true});
+        let pts2=made2?(three2?3:2):0;
+        if(turn){if(userHome)fh+=pts2;else fa+=pts2}else{if(userHome)fa+=pts2;else fh+=pts2}
+        cr=[...cr,{id:star2.id,pts:pts2,three:three2}];
+        turn=!turn;
+      }
+      if(fh===fa){if(userHome)fh+=2;else fa+=2;cr=[...cr,{id:shooter.id,pts:2,three:false}]}
+      setHs(fh);setAs(fa);setClock(0);setCredits(cr);
+      setLog(prev=>[`分差拉開，餘下時間自動打完。`,msg,...prev].slice(0,8));
+      setTimeout(()=>finish(fh,fa,cr,lastShooter,lastPlay),700);
+      return;
+    }
+    if(nclock<=0){
       let fh=nh,fa=na;
       if(fh===fa){ /* overtime possession credited to user star */
         let made=Math.random()<.52;
@@ -6795,18 +6983,18 @@ var dc=({homeTeam:e,awayTeam:t,userTeam:n,oppTeam:r,userRoster:i,oppRoster:a,hom
       let made=Math.random()<prob,pts=made?(res.three?3:2):0;
       advance(hs+(userHome?0:pts),as+(userHome?pts:0),clock-16,`user`,
         [...credits,{id:star.id,pts:pts,three:res.three}],
-        `${fmt(clock)} 親自防守：${res.msg}——${star.name} ${made?`射入 +${pts}。`:`打鐵，守住！`}`,
+        `${fmt(clock)} ${res.msg}——${En(star.name).split(` `).pop()} ${made?`入 +${pts}`:`打鐵`}`,
         shooter,`CLUTCH`);return}
     let p=res.shooter;
     let prob=Math.max(.1,Math.min(.9,
       gmShotProb(res.kind,p,null,{late:true,home:userHome,
-        form:(p.hotStreak||0)*.3,quality:res.quality+boost,
+        form:(p.hotStreak||0)*.3,quality:res.quality+boost,manual:true,
         diffAdj:gmDiff().userAdj})));
     let made=Math.random()<prob,pts=made?(res.three?3:2):0;
     setBoost(0);
     advance(hs+(userHome?pts:0),as+(userHome?0:pts),clock-16,`opp`,
       [...credits,{id:p.id,pts:pts,three:res.three}],
-      `${fmt(clock)} 親自操作：${res.msg}——${made?`命中 +${pts}！全場起身！`:`打鐵！`}`,
+      `${fmt(clock)} ${res.msg}——${made?`入 +${pts}`:`打鐵`}`,
       p,res.three?`THREE`:`CLUTCH`);
   };
   let callTimeout=()=>{
