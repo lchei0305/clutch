@@ -20,7 +20,7 @@
 <title>CLUTCH</title>
 <meta name="clutch-story-engine" content="arc-v2-20261224" />
 <meta name="clutch-stats-model" content="sim-v3-20261225" />
-<meta name="clutch-gm-ops" content="gmops-v6-20261225" /><meta name="clutch-topfix" content="topfix-20261224" /><meta name="clutch-dialogue" content="soc-v1-dlg-v2-20261225" /><meta name="clutch-rosterfix" content="roster-integrity-v1-20261225" />
+<meta name="clutch-gm-ops" content="gmops-v6-20261225" /><meta name="clutch-topfix" content="topfix-20261224" /><meta name="clutch-dialogue" content="soc-v1-dlg-v2-20261225" /><meta name="clutch-rosterfix" content="roster-integrity-v1-20261225 roster-averages-v1-20261225" />
 <meta name="description" content="CLUTCH — NBA 總經理遊戲：30 支球隊、400+ 球員、像素外貌、廣東話劇情賽季、即時球場與互動決勝體驗。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4897,11 +4897,12 @@ var gmLeagueRosters=({state:e})=>{
     q.jsx(oi,{player:p,jerseyBg:team.jerseyBg,jerseyTrim:team.jerseyTrim,size:40}),
     q.jsxs(`div`,{className:`min-w-0 flex-1`,children:[
       q.jsx(`div`,{className:`truncate font-display text-[15px] font-bold tracking-wide text-white`,children:Tn(p.name)}),
-      q.jsx(`div`,{className:`truncate font-mono-num text-[10px] text-[#94A3B8] tabular-nums`,children:`${role?role.label+` · `:``}${p.pos} · #${p.number} · ${p.age}歲 · ${team.abbr}`})
+      q.jsx(`div`,{className:`truncate font-mono-num text-[10px] text-[#94A3B8] tabular-nums`,children:`${role?role.label+` · `:``}${p.pos} · #${p.number} · ${p.age}歲 · ${team.abbr}`}),
+      q.jsx(`div`,{className:`mt-0.5 truncate font-mono-num text-[10px] font-bold text-[#7DD3FC] tabular-nums whitespace-nowrap`,children:p.stats.games>0?`場均 ${fmt(avg(p,`points`))}分 ${fmt(avg(p,`rebounds`))}板 ${fmt(avg(p,`assists`))}助 · ${fmt(avg(p,`minutes`))}分鐘`:`未出賽`})
     ]}),
     q.jsxs(`div`,{className:`shrink-0 text-right`,children:[
       q.jsx(`div`,{className:`font-display text-lg leading-none font-extrabold text-white tabular-nums`,children:p.ovr}),
-      q.jsx(`div`,{className:`mt-0.5 font-mono-num text-[9px] tracking-[0.08em] text-[#64748B] tabular-nums`,children:p.stats.games>0?`${fmt(avg(p,`points`))}分 ${fmt(avg(p,`rebounds`))}板 ${fmt(avg(p,`assists`))}助`:`OVR`})
+      q.jsx(`div`,{className:`mt-0.5 font-mono-num text-[9px] tracking-[0.08em] text-[#64748B] tabular-nums`,children:`OVR`})
     ]})
   ]},p.id);
   // Player detail
@@ -4911,7 +4912,9 @@ var gmLeagueRosters=({state:e})=>{
     const role=team?roleOf(team,p):null;
     const capTotal=team?(team.roster||[]).reduce((sum,id)=>sum+(e.players[id]?.salary||0),0):0;
     const salaryRank=team?[...(team.roster||[])].map(id=>e.players[id]).filter(Boolean).sort((a,b)=>b.salary-a.salary).findIndex(x=>x.id===p.id)+1:0;
-    const statRows=[[`points`,`得分`],[`rebounds`,`籃板`],[`assists`,`助攻`],[`steals`,`抄截`],[`blocks`,`封阻`],[`threesMade`,`三分命中`]];
+    const statRows=[[`minutes`,`上場分鐘`],[`points`,`得分`],[`rebounds`,`籃板`],[`assists`,`助攻`],[`steals`,`抄截`],[`blocks`,`封阻`],[`fouls`,`犯規`],[`fgMade`,`投籃命中`],[`fgAtt`,`投籃出手`],[`threesMade`,`三分命中`],[`threeAtt`,`三分出手`],[`ftMade`,`罰球命中`],[`ftAtt`,`罰球出手`]];
+    const pct=(made,att)=>att>0?`${(made/att*100).toFixed(1)}%`:`—`;
+    const shotLine=(made,att)=>p.stats.games>0?`${fmt(made/p.stats.games)}/${fmt(att/p.stats.games)}`:`—`;
     const infoCell=(label,value)=>q.jsxs(`div`,{className:`rounded-xl border border-white/[0.08] bg-[#141922] px-3 py-2.5`,children:[
       q.jsx(`div`,{className:`font-mono-num text-[9px] tracking-[0.1em] text-[#64748B] whitespace-nowrap`,children:label}),
       q.jsx(`div`,{className:`mt-0.5 truncate font-display text-[13px] font-bold text-white tabular-nums whitespace-nowrap`,children:value})
@@ -4947,12 +4950,31 @@ var gmLeagueRosters=({state:e})=>{
           q.jsx(`span`,{className:`w-8 shrink-0 text-right font-display text-base font-extrabold text-white tabular-nums`,children:val})
         ]},k);
       })}),
-      dtab===`data`&&q.jsxs(`section`,{className:`space-y-3`,children:[
+      dtab===`data`&&(p.stats.games===0?q.jsx(`section`,{className:`rounded-2xl border border-white/[0.08] bg-[#141922] px-4 py-8 text-center`,children:[
+        q.jsx(`div`,{className:`font-display text-lg font-extrabold text-white`,children:`未出賽`}),
+        q.jsx(`p`,{className:`mt-1.5 text-[11px] leading-relaxed text-[#94A3B8]`,children:`今季尚未出賽，場均數據會喺第一場之後即時更新。`})
+      ]}):q.jsxs(`section`,{className:`space-y-3`,children:[
         q.jsxs(`div`,{className:`grid grid-cols-4 gap-2`,children:[
           infoCell(`出賽`,p.stats.games),
+          infoCell(`場均分鐘`,fmt(avg(p,`minutes`))),
           infoCell(`場均得分`,fmt(avg(p,`points`))),
-          infoCell(`場均籃板`,fmt(avg(p,`rebounds`))),
-          infoCell(`場均助攻`,fmt(avg(p,`assists`)))
+          infoCell(`場均籃板`,fmt(avg(p,`rebounds`)))
+        ]}),
+        q.jsxs(`div`,{className:`grid grid-cols-4 gap-2`,children:[
+          infoCell(`場均助攻`,fmt(avg(p,`assists`))),
+          infoCell(`場均抄截`,fmt(avg(p,`steals`))),
+          infoCell(`場均封阻`,fmt(avg(p,`blocks`))),
+          infoCell(`場均犯規`,fmt(avg(p,`fouls`)))
+        ]}),
+        q.jsxs(`div`,{className:`grid grid-cols-3 gap-2`,children:[
+          infoCell(`投籃命中率`,pct(p.stats.fgMade||0,p.stats.fgAtt||0)),
+          infoCell(`三分命中率`,pct(p.stats.threesMade||0,p.stats.threeAtt||0)),
+          infoCell(`罰球命中率`,pct(p.stats.ftMade||0,p.stats.ftAtt||0))
+        ]}),
+        q.jsxs(`div`,{className:`grid grid-cols-3 gap-2`,children:[
+          infoCell(`場均投籃`,shotLine(p.stats.fgMade||0,p.stats.fgAtt||0)),
+          infoCell(`場均三分`,shotLine(p.stats.threesMade||0,p.stats.threeAtt||0)),
+          infoCell(`場均罰球`,shotLine(p.stats.ftMade||0,p.stats.ftAtt||0))
         ]}),
         q.jsxs(`div`,{className:`overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141922]`,children:[
           q.jsxs(`div`,{className:`grid grid-cols-[1fr_64px_64px] px-4 py-2.5 font-mono-num text-[10px] tracking-[0.08em] text-[#64748B] border-b border-white/[0.08]`,children:[q.jsx(`span`,{children:`項目`}),q.jsx(`span`,{className:`text-right`,children:`場均`}),q.jsx(`span`,{className:`text-right`,children:`總數`})]}),
@@ -4960,10 +4982,9 @@ var gmLeagueRosters=({state:e})=>{
             q.jsx(`span`,{className:`font-bold text-[#CBD5E1] whitespace-nowrap`,children:label}),
             q.jsx(`span`,{className:`text-right font-display font-extrabold text-white`,children:fmt(avg(p,k))}),
             q.jsx(`span`,{className:`text-right text-[#94A3B8]`,children:p.stats[k]??0})
-          ]},k))}),
-          p.stats.games===0&&q.jsx(`p`,{className:`px-4 py-3 text-[11px] text-[#64748B]`,children:`今季尚未出賽，數據開季後即時更新。`})
+          ]},k))})
         ]})
-      ]}),
+      ]})),
       dtab===`contract`&&q.jsxs(`section`,{className:`space-y-3`,children:[
         q.jsxs(`div`,{className:`grid grid-cols-2 gap-2`,children:[
           infoCell(`年薪`,`$${p.salary}M`),
